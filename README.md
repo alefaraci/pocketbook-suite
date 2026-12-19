@@ -131,12 +131,9 @@ A highlight's menu gets the same row (bin, note, Wikipedia, Translate, Dictionar
 
 KOReader's dictionary window, drawn as the firmware's: the dictionary's name in the title, the word and the result count, the definition, and a bottom row with *Add to vocabulary builder* (or *Remove* when the word is already there) and a **W** button that looks the word up on Wikipedia. The pencil and the "(query : word)" line are gone.
 
-| Dictionary | Add to vocabulary |
+| Add to vocabulary | Remove from vocabulary |
 |:---:|:---:|
-| ![dictionary](./assets/dictionary.png) | ![add to vocabulary](./assets/dictionary-add.png) |
-
-| <img src="./assets/dictionary-remove.png" width="400"> |
-|:--:|
+| ![add to vocabulary](./assets/dictionary-add.png) | ![remove from vocabulary](./assets/dictionary-remove.png) |
 
 ### Dictionaries screen
 
