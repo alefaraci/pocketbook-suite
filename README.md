@@ -44,9 +44,8 @@ Close KOReader before you copy, then power the reader off and on (a real shutdow
 
 ### PocketBook integration
 
-| |
-|:---:|
 | <img src="./assets/home.png" width="400"> |
+|:--:|
 
 - **Home screen** — the book open in KOReader shows as the last one opened, with its progress. The place in an EPUB goes both ways between KOReader and the PocketBook's own reader, to the paragraph. Favourites and the *read* mark are kept the same in both. The apps sit in the dock.
 - **Turned-off screen** — the cover of the last book read (choose *book cover* for both logos in the PocketBook's settings).
