@@ -82,9 +82,6 @@ Every book's highlights and notes in one app, like the PocketBook's own *Notes* 
 |:---:|:---:|
 | ![quotes](./assets/quotes.png) | ![quotes notes](./assets/quotes-notes.png) |
 
-| <img src="./assets/quotes-menu.png" width="400"> |
-|:--:|
-
 ---
 
 ### News
