@@ -44,7 +44,7 @@ local WifiAlive = {
     every = 30,   -- seconds between two looks: KOReader's own period
     patience = 4, -- looks with no network before the round ends
     -- on_lost: called when a look finds the network gone (main.lua: wifirecover.lua)
-    -- stand_in: the firmware's library, and clock: the time in seconds, for prove/
+    -- stand_in: the firmware's library, and clock: the time in seconds, for tests/
 }
 
 -- The firmware's ping, or false. KOReader's header declares it from firmware 5.8; said

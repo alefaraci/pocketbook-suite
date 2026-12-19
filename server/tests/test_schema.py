@@ -102,9 +102,9 @@ class SchemaTest(unittest.TestCase):
     @unittest.skipUnless(shutil.which("luajit"), "luajit not available")
     def test_parity_with_plugin(self):
         code = (
-            'package.path = "pockobook.koplugin/?.lua;prove/?.lua;" .. package.path\n'
+            'package.path = "pockobook.koplugin/?.lua;tests/?.lua;" .. package.path\n'
             'local R = require("pockobook/replayresult")\n'
-            'local json = dofile("prove/dkjson.lua")\n'
+            'local json = dofile("tests/dkjson.lua")\n'
             "io.write(json.encode(R.schema()))"
         )
         out = subprocess.run(["luajit", "-e", code], cwd=REPO, check=True,

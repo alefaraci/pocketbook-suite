@@ -105,8 +105,8 @@ class PromptTest(unittest.TestCase):
             {"text": "t", "previous": PREVIOUS, "language_hint": "Italian"},
         ]
         lua = (
-            'package.path = "pockobook.koplugin/?.lua;prove/?.lua;" .. package.path\n'
-            'local Fake = dofile("prove/finto-koreader.lua"); Fake.install()\n'
+            'package.path = "pockobook.koplugin/?.lua;tests/?.lua;" .. package.path\n'
+            'local Fake = dofile("tests/fake-koreader.lua"); Fake.install()\n'
             'local json = require("json")\n'
             'local P = require("pockobook/replayprompt")\n'
             'local prompts = assert(P.load("pockobook.koplugin"))\n'

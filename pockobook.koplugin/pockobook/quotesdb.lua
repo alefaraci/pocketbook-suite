@@ -32,7 +32,7 @@ script is still running (/tmp/koreader.pid).
 A note is known by when it was made and where it is (QuotesDb.same).
 
 env is what this reads and writes through, so that it can be tried off the reader
-(prove/prova-quotes.lua): history, a list of book files; sidecar(file), the path of a
+(tests/test-quotes.lua): history, a list of book files; sidecar(file), the path of a
 book's settings file or nil; sidecars(), the paths of every settings file under KOReader's
 folder; read(path), a settings file as a table or nil; write(path, data), true if written;
 exists(file); open_book(), the book open in a running KOReader or nil; requests(), the

@@ -24,7 +24,7 @@ anew here), which the user pointed to on 2026-12-08:
   a time, through the screen's own checked copy, never pixel by pixel (see draw.lua on why).
 
 warp does it for one of KOReader's pictures. profile, runs and bytes need nothing of
-KOReader's and are tried off the reader (prove/prova-coverwarp.lua).
+KOReader's and are tried off the reader (tests/test-coverwarp.lua).
 ]]
 
 local bit = require("bit")

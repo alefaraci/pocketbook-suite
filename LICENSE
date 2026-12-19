@@ -29,5 +29,5 @@ Parts of this repository carry their own notices:
   notice is pockobook.koplugin/LICENSE.
 - launchers/koreader.app is KOReader's own PocketBook launcher, changed;
   KOReader is licensed under the GNU AGPL v3.
-- prove/dati/Italian.pattern: see prove/dati/licenza-regole-sillabe.md.
+- tests/data/Italian.pattern: see tests/data/hyphenation-patterns-licence.md.
 - server/news/fonts/: Gentium Book Plus, SIL Open Font License (OFL.txt).

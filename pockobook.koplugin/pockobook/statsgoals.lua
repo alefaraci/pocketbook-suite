@@ -7,7 +7,7 @@ Kept in the plugin's own file for the statistics' pages
 (settings/pockobook-statistiche.lua, with the note of the finished books), under goal_day,
 goal_week, goal_month and goal_year. What each may be, and its step, are LIMITS. clamp,
 step and from need nothing of KOReader's and are tried off the reader
-(prove/prova-statsgoals.lua).
+(tests/test-statsgoals.lua).
 ]]
 
 local Goals = {}

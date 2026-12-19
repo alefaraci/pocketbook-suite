@@ -19,7 +19,7 @@ chosen cover's width as 1 (it is two thirds of its height):
   the turned ones are all alike.
 
 Which books show (slots), which covers are kept in memory (keep) and where each lies
-(places, flatSize) are plain sums, tried off the reader (prove/prova-coverflow.lua).
+(places, flatSize) are plain sums, tried off the reader (tests/test-coverflow.lua).
 
 The covers. Each book's is kept as a picture in KOReader's cache folder
 (cache/pockobook-copertine/<the file's checksum>.png), the chosen cover's size, made once:

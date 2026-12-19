@@ -54,7 +54,7 @@ a key in it that isn't an article's id (NewsEdition.isArticleId) or whose value 
 is no mark: nothing read, and dropped at the next write of the marks.
 
 The files are reached through `fs` (list, mkdir, rmdir, remove, rename, mode): on the
-reader lfs and os, made here when none is given; a stand-in in prove/. Their contents are
+reader lfs and os, made here when none is given; a stand-in in tests/. Their contents are
 read and written with io.open. NewsStore.files has these steps for the store of the articles
 saved from Safari (newssaved.lua).
 ]]

@@ -49,7 +49,7 @@ returns when it fails says the step: "tailscale proxy: ..." until the proxy has 
 found), "tls through tailscale: ..." for the handshake with the server after that. A
 failure with neither is the request's own, once the tunnel is open.
 
-ReplayTunnel.socket and ReplayTunnel.ssl stand in for LuaSocket and LuaSec in prove/.
+ReplayTunnel.socket and ReplayTunnel.ssl stand in for LuaSocket and LuaSec in tests/.
 ]]
 
 local logger = require("logger")
@@ -65,7 +65,7 @@ local ReplayTunnel = {
     KEEP = 300,        -- seconds a way that was found is taken as still the one
     -- KOReader's list of certificate authorities, from its folder, where it runs
     CA = "data/ca-bundle.crt",
-    -- socket, ssl, clock: LuaSocket, LuaSec and the time in seconds, for prove/
+    -- socket, ssl, clock: LuaSocket, LuaSec and the time in seconds, for tests/
 }
 
 -- TLS as LuaSec's https has it by default (ssl/https.lua)

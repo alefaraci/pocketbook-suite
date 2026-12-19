@@ -8,5 +8,5 @@ return {
     -- The home server's address: https:// only (its certificate is checked)
     url = "https://news.example",
     -- The server's token, as the server's own settings have it
-    token = "finto-token-da-sostituire",
+    token = "PASTE-THE-TOKEN-HERE",
 }

@@ -49,7 +49,7 @@ A row from before 2015 is from a reader whose clock was at zero, and one later t
 The database is given three seconds if KOReader is writing to it just then.
 
 env is what this reads through, so that it can be tried off the reader
-(prove/prova-statsdb.lua): query(sql) giving a list of rows, each a list of values;
+(tests/test-statsdb.lua): query(sql) giving a list of rows, each a list of values;
 enabled, max_sec (KOReader's statistics settings); history, a list of files;
 settings(file) giving a book's settings as a table, or nil; exists(file);
 excluded(file); write(sql), running statements all together or none; opened(file), when the history says it was last opened, if it does;

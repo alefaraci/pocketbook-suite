@@ -212,11 +212,11 @@ Both are Python 3 programs that run under systemd. The `server/deploy/` folder h
 From the repository's root:
 
 ```sh
-for t in prove/prova-*.lua; do luajit "$t" || echo "FAIL $t"; done   # the plugin
+for t in tests/test-*.lua; do luajit "$t" || echo "FAIL $t"; done   # the plugin
 cd server && python3 -m unittest discover -s tests -t .             # the servers
 ```
 
-The plugin's tests run with LuaJIT off the reader, against a stand-in for KOReader (`prove/finto-koreader.lua`).
+The plugin's tests run with LuaJIT off the reader, against a stand-in for KOReader (`tests/fake-koreader.lua`).
 
 ## Licence
 

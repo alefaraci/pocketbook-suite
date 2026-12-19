@@ -49,7 +49,7 @@ local WifiRecover = {
     wait = { 20, 30, 30 },  -- seconds each try is given
     every = 1,              -- seconds between two looks at the network during a try
     settle = 3,             -- seconds from the turning off to the asking of the switch
-    -- run: a command line run in the background, and clock: the time in seconds, for prove/
+    -- run: a command line run in the background, and clock: the time in seconds, for tests/
 }
 
 local AGENT = "/ebrmain/bin/netagent"

@@ -1289,7 +1289,7 @@ class GoldenTest(unittest.TestCase):
 
     To make it again, after a change to the stories or to what `build` makes: delete the file
     and run this test, which writes it and fails once; read the difference, run the test again
-    and then the app's trials (prove/prova-news-*.lua), which open the same file."""
+    and then the app's trials (tests/test-news-*.lua), which open the same file."""
 
     def test_example_edition(self):
         written = golden_written()

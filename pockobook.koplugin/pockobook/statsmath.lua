@@ -2,7 +2,7 @@
 PocKoBook: the sums behind the reading statistics' pages (statsscreen.lua), from the rows
 KOReader's Statistics plugin keeps: for each page shown long enough, when it was started
 and for how many seconds. Nothing here reads a file or draws, and "now" is always handed
-in, so all of it can be tried off the reader (prove/prova-statsmath.lua).
+in, so all of it can be tried off the reader (tests/test-statsmath.lua).
 
 How things are counted, as the user and Claude settled them on 2026-12-08:
 
