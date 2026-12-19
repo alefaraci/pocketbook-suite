@@ -3,12 +3,12 @@
 A personal suite that makes [KOReader](https://github.com/koreader/koreader) on a PocketBook look and behave like the PocketBook's own reader: the **PocKoBook** plugin, a few KOReader user patches, and two optional home servers.
 
 At its core:
+- **[PocketBook integration](#pocketbook-integration)** — the home screen, dark mode, G-sensor, panel, keyboard and Wi-Fi kept in step with KOReader.
+- **Three home screen apps** — **[Stats](#stats)** (reading statistics), **[Quotes](#quotes)** (every book's highlights and notes) and **[News](#news)** (a daily newspaper edition).
 - **[Reader screens](#reader-screens)** — PocketBook-style *Contents*, *Bookmarks* and *Book info* screens over KOReader's reading view, with a slim bottom bar and a bigger dog-ear.
 - **[Selection popup](#selection-popup)** — one row of icons on a selection: *Highlight*, *Note*, *Wikipedia*, *Translate*, *Dictionary*, *Magic Lens*.
 - **[Dictionary](#dictionary)** — the firmware's dictionary look, with Wikipedia one tap away and a *Dictionaries* screen for your vocabulary.
 - **[Magic Lens](#magic-lens)** — an AI recap of the book *so far*, with its characters, places, themes and timeline. No spoilers past your page.
-- **Three home screen apps** — **[Stats](#stats)** (reading statistics), **[Quotes](#quotes)** (every book's highlights and notes) and **[News](#news)** (a daily newspaper edition).
-- **[PocketBook integration](#pocketbook-integration)** — the home screen, dark mode, G-sensor, panel, keyboard and Wi-Fi kept in step with KOReader.
 
 Every part has its own switch in [`pockobook.koplugin/pockobook/features.lua`](pockobook.koplugin/pockobook/features.lua): `true` turns it on, `false` leaves KOReader's own in its place.
 
@@ -29,16 +29,78 @@ Close KOReader before you copy, then power the reader off and on (a real shutdow
 
 | Feature | Description |
 | --- | --- |
+| [**PocketBook integration**](#pocketbook-integration) | Home screen, dark mode, G-sensor, panel, keyboard, status bar, light, Wi-Fi |
+| [**Stats**](#stats) | Home screen app: reading time, goals, streaks, a 6-month calendar and per-book statistics with a cover flow |
+| [**Quotes**](#quotes) | Home screen app: every book's highlights, notes and vocabulary words, opened in the book at the note |
+| [**News**](#news) | Home screen app: a daily newspaper edition built by your own server from RSS feeds |
 | [**Reader screens**](#reader-screens) | **Contents**, **Bookmarks** and **Book info** in the firmware's style; slim bottom bar; bigger dog-ear |
 | [**Selection popup**](#selection-popup) | One row of icons on a selection, instead of KOReader's menu of buttons |
 | [**Dictionary**](#dictionary) | Firmware-style dictionary window, with a **Wikipedia** button and the vocabulary builder |
 | [**Dictionaries screen**](#dictionaries-screen) | The vocabulary of the open book, of every book, and the lookup history |
 | [**Magic Lens**](#magic-lens) | AI **recap**, **characters**, **places**, **themes** and **timeline** up to your page; a card from a selected name |
-| [**Stats**](#stats) | Home screen app: reading time, goals, streaks, a 6-month calendar and per-book statistics with a cover flow |
-| [**Quotes**](#quotes) | Home screen app: every book's highlights, notes and vocabulary words, opened in the book at the note |
-| [**News**](#news) | Home screen app: a daily newspaper edition built by your own server from RSS feeds |
-| [**PocketBook integration**](#pocketbook-integration) | Home screen, dark mode, G-sensor, panel, keyboard, status bar, light, Wi-Fi |
 | [**Bottom menu**](#bottom-menu) | A **font** tab and rows for alignment, headings, hyphenation, indent and paragraph spacing |
+
+---
+
+### PocketBook integration
+
+| | |
+|:---:|:---:|
+| ![home](./assets/home.png) | ![home](./assets/home-2.png) |
+
+- **Home screen** — the book open in KOReader shows as the last one opened, with its progress. The place in an EPUB goes both ways between KOReader and the PocketBook's own reader, to the paragraph. Favourites and the *read* mark are kept the same in both. The apps sit in the dock.
+- **Turned-off screen** — the cover of the last book read (choose *book cover* for both logos in the PocketBook's settings).
+- **Dark mode** — KOReader's night mode follows the system's, both ways, and is drawn as the firmware's own apps are (needs `patches/2-pockobook-modalita-scura.lua`).
+- **G-sensor** — KOReader's rotation follows the PocketBook's, both ways. A book opens the way the device is held now.
+- **Panel** — a swipe down from the top of the page opens the PocketBook's panel.
+- **Keyboard** — the firmware's keyboard, wherever a book is open.
+- **Status bar** — flight mode, Bluetooth, headphones and audio, and Wi-Fi switched on but not connected.
+- **Light** — drag up or down an edge of the page to set the brightness or the warmth, with the level shown as on the firmware.
+- **Wi-Fi** — kept alive while connected, and reconnected in the background after a standby (or turned off if it can't connect).
+
+>[!Warning]
+> Some of these write to the PocketBook's own files: `home_sync`, `reader_position_sync`, `favorite_sync` and `finished_sync` update the open book's row in the library database (`system/explorer-3/explorer-3.db`); `power_logos` writes `system/logo/bookcover`. Set them to `false` if you'd rather KOReader didn't touch those files.
+
+---
+
+### Stats
+
+KOReader's reading statistics as an app of its own on the home screen. The first page has the totals: reading time, pages, finished books, today, this week and this month, the current and best streak and the average session. Under them, **reading goals** (per day, week, month and year) and a **6-month calendar** of the days read.
+
+Swipe to the second page for a **cover flow** of your books, each with its sessions, pages, speed, time left, the estimated end and a chart of the pages read per day.
+
+| Totals and goals | A book |
+|:---:|:---:|
+| ![stats](./assets/stats.png) | ![stats book](./assets/stats-book.png) |
+
+| <img src="./assets/stats-coverflow.png" width="400"> |
+|:--:|
+
+---
+
+### Quotes
+
+Every book's highlights and notes in one app, like the PocketBook's own *Notes* app. The list shows the books with how many notes each has, and opens a book's notes in the order they come in the book: highlights, comments and the words added to the vocabulary. Notes can be searched, sorted, expanded, collapsed, selected several at once and deleted. **Open book** opens KOReader at that note.
+
+| Books | Notes |
+|:---:|:---:|
+| ![quotes](./assets/quotes.png) | ![quotes notes](./assets/quotes-notes.png) |
+
+| <img src="./assets/quotes-menu.png" width="400"> |
+|:--:|
+
+---
+
+### News
+
+A daily newspaper on the reader. Your own [News server](#servers) reads your RSS feeds, groups the same story from several sources, and has Claude Code write each article in your language, with a photo. The app downloads the edition and shows it as a newspaper: a front page with the lead story, the sections and the news in brief, an index by section, and articles laid out in columns.
+
+| Front page | Index |
+|:---:|:---:|
+| ![news](./assets/news.png) | ![news index](./assets/news-index.png) |
+
+| <img src="./assets/news-article.png" width="400"> |
+|:--:|
 
 ---
 
@@ -128,68 +190,6 @@ The model and the effort can also be chosen on the reader, in *Settings ▸ Magi
 
 >[!Important]
 > The text of the book up to your page is sent to the AI you configure, and nowhere else. With a server, its certificate is checked before the token and the text are sent.
-
----
-
-### Stats
-
-KOReader's reading statistics as an app of its own on the home screen. The first page has the totals: reading time, pages, finished books, today, this week and this month, the current and best streak and the average session. Under them, **reading goals** (per day, week, month and year) and a **6-month calendar** of the days read.
-
-Swipe to the second page for a **cover flow** of your books, each with its sessions, pages, speed, time left, the estimated end and a chart of the pages read per day.
-
-| Totals and goals | A book |
-|:---:|:---:|
-| ![stats](./assets/stats.png) | ![stats book](./assets/stats-book.png) |
-
-| <img src="./assets/stats-coverflow.png" width="400"> |
-|:--:|
-
----
-
-### Quotes
-
-Every book's highlights and notes in one app, like the PocketBook's own *Notes* app. The list shows the books with how many notes each has, and opens a book's notes in the order they come in the book: highlights, comments and the words added to the vocabulary. Notes can be searched, sorted, expanded, collapsed, selected several at once and deleted. **Open book** opens KOReader at that note.
-
-| Books | Notes |
-|:---:|:---:|
-| ![quotes](./assets/quotes.png) | ![quotes notes](./assets/quotes-notes.png) |
-
-| <img src="./assets/quotes-menu.png" width="400"> |
-|:--:|
-
----
-
-### News
-
-A daily newspaper on the reader. Your own [News server](#servers) reads your RSS feeds, groups the same story from several sources, and has Claude Code write each article in your language, with a photo. The app downloads the edition and shows it as a newspaper: a front page with the lead story, the sections and the news in brief, an index by section, and articles laid out in columns.
-
-| Front page | Index |
-|:---:|:---:|
-| ![news](./assets/news.png) | ![news index](./assets/news-index.png) |
-
-| <img src="./assets/news-article.png" width="400"> |
-|:--:|
-
----
-
-### PocketBook integration
-
-| | |
-|:---:|:---:|
-| ![home](./assets/home.png) | ![home](./assets/home-2.png) |
-
-- **Home screen** — the book open in KOReader shows as the last one opened, with its progress. The place in an EPUB goes both ways between KOReader and the PocketBook's own reader, to the paragraph. Favourites and the *read* mark are kept the same in both. The apps sit in the dock.
-- **Turned-off screen** — the cover of the last book read (choose *book cover* for both logos in the PocketBook's settings).
-- **Dark mode** — KOReader's night mode follows the system's, both ways, and is drawn as the firmware's own apps are (needs `patches/2-pockobook-modalita-scura.lua`).
-- **G-sensor** — KOReader's rotation follows the PocketBook's, both ways. A book opens the way the device is held now.
-- **Panel** — a swipe down from the top of the page opens the PocketBook's panel.
-- **Keyboard** — the firmware's keyboard, wherever a book is open.
-- **Status bar** — flight mode, Bluetooth, headphones and audio, and Wi-Fi switched on but not connected.
-- **Light** — drag up or down an edge of the page to set the brightness or the warmth, with the level shown as on the firmware.
-- **Wi-Fi** — kept alive while connected, and reconnected in the background after a standby (or turned off if it can't connect).
-
->[!Warning]
-> Some of these write to the PocketBook's own files: `home_sync`, `reader_position_sync`, `favorite_sync` and `finished_sync` update the open book's row in the library database (`system/explorer-3/explorer-3.db`); `power_logos` writes `system/logo/bookcover`. Set them to `false` if you'd rather KOReader didn't touch those files.
 
 ---
 
