@@ -109,18 +109,15 @@ An AI companion for the book you're reading, from the reader menu's key button. 
 
 Tap a name for its card, with its other names, a description and its links to the other characters. Refresh it as you read on (it only sends the new pages) or delete it from the header.
 
-| Create a replay | Characters |
-|:---:|:---:|
-| ![create](./assets/magic-lens-create.png) | ![characters](./assets/magic-lens-characters.png) |
-| **A character's card** | **Places** |
-| ![card](./assets/magic-lens-card.png) | ![places](./assets/magic-lens-places.png) |
-| **Themes** | **Timeline** |
-| ![themes](./assets/magic-lens-themes.png) | ![timeline](./assets/magic-lens-timeline.png) |
-
 **From a selection:** select a name on the page and tap the Magic Lens icon in the popup: its card opens over the page.
 
-| ![magic lens](./assets/magic-lens-xray.png) | ![magic lens](./assets/magic-lens-xray-2.png) |
+| Create a replay | Replay |
 |:---:|:---:|
+| ![create](./assets/magic-lens-create.png) | ![replay](./assets/magic-lens-replay.png) |
+| **Characters** | **Places** |
+| ![characters](./assets/magic-lens-characters.png) | ![places](./assets/magic-lens-places.png) |
+| **Themes** | **From a selection** |
+| ![themes](./assets/magic-lens-themes.png) | ![from a selection](./assets/magic-lens-xray.png) |
 
 Magic Lens answers in one of three ways, set in `settings/pockobook-replay.lua` (see `examples/`):
 
