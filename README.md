@@ -103,11 +103,11 @@ A tap in the middle of the page opens the reader menu: a top bar (back, contents
 
 At the bottom of the page, a single line: a black bar as long as the chapter read, the chapter's title, the page in the chapter and the book's percentage. A bookmarked page has a bigger dog-ear.
 
-| Contents | Bookmarks |
+| Book info | Contents |
 |:---:|:---:|
-| ![contents](./assets/contents.png) | ![bookmarks](./assets/bookmarks.png) |
-| **Bookmarked page** | **Book info** |
-| ![dog-ear](./assets/dogear.png) | ![book info](./assets/book-info.png) |
+| ![book info](./assets/book-info.png) | ![contents](./assets/contents.png) |
+| **Bookmarks** | **Bookmarked page** |
+| ![bookmarks](./assets/bookmarks.png) | ![dog-ear](./assets/dogear.png) |
 
 *Book info* shows the cover, the favourite heart, the progress in the book and in the chapter, the statistics of how the book has been read and its description.
 
