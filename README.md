@@ -5,10 +5,10 @@ A personal suite that makes [KOReader](https://github.com/koreader/koreader) on 
 At its core:
 - **[PocketBook integration](#pocketbook-integration)** — the home screen, dark mode, G-sensor, panel, keyboard and Wi-Fi kept in step with KOReader.
 - **Three home screen apps** — **[Stats](#stats)** (reading statistics), **[Quotes](#quotes)** (every book's highlights and notes) and **[News](#news)** (a daily newspaper edition).
+- **[Magic Lens](#magic-lens)** — an AI recap of the book *so far*, with its characters, places, themes and timeline. No spoilers past your page.
 - **[Reader screens](#reader-screens)** — PocketBook-style *Contents*, *Bookmarks* and *Book info* screens over KOReader's reading view, with a slim bottom bar and a bigger dog-ear.
 - **[Selection popup](#selection-popup)** — one row of icons on a selection: *Highlight*, *Note*, *Wikipedia*, *Translate*, *Dictionary*, *Magic Lens*.
 - **[Dictionary](#dictionary)** — the firmware's dictionary look, with Wikipedia one tap away and a *Dictionaries* screen for your vocabulary.
-- **[Magic Lens](#magic-lens)** — an AI recap of the book *so far*, with its characters, places, themes and timeline. No spoilers past your page.
 
 Every part has its own switch in [`pockobook.koplugin/pockobook/features.lua`](pockobook.koplugin/pockobook/features.lua): `true` turns it on, `false` leaves KOReader's own in its place.
 
@@ -33,11 +33,11 @@ Close KOReader before you copy, then power the reader off and on (a real shutdow
 | [**Stats**](#stats) | Home screen app: reading time, goals, streaks, a 6-month calendar and per-book statistics with a cover flow |
 | [**Quotes**](#quotes) | Home screen app: every book's highlights, notes and vocabulary words, opened in the book at the note |
 | [**News**](#news) | Home screen app: a daily newspaper edition built by your own server from RSS feeds |
+| [**Magic Lens**](#magic-lens) | AI **recap**, **characters**, **places**, **themes** and **timeline** up to your page; a card from a selected name |
 | [**Reader screens**](#reader-screens) | **Contents**, **Bookmarks** and **Book info** in the firmware's style; slim bottom bar; bigger dog-ear |
 | [**Selection popup**](#selection-popup) | One row of icons on a selection, instead of KOReader's menu of buttons |
 | [**Dictionary**](#dictionary) | Firmware-style dictionary window, with a **Wikipedia** button and the vocabulary builder |
 | [**Dictionaries screen**](#dictionaries-screen) | The vocabulary of the open book, of every book, and the lookup history |
-| [**Magic Lens**](#magic-lens) | AI **recap**, **characters**, **places**, **themes** and **timeline** up to your page; a card from a selected name |
 | [**Bottom menu**](#bottom-menu) | A **font** tab and rows for alignment, headings, hyphenation, indent and paragraph spacing |
 
 ---
@@ -97,6 +97,44 @@ A daily newspaper on the reader. Your own [News server](#servers) reads your RSS
 
 ---
 
+### Magic Lens
+
+An AI companion for the book you're reading, from the reader menu's key button. It reads the book **up to your page and no further**, so it never spoils what comes next. Five tabs:
+
+1. **Replay** — a recap of the story so far, in one paragraph.
+2. **Characters** — who's who, with how often each is mentioned.
+3. **Places** — where the story happens.
+4. **Themes** — what the book is about so far.
+5. **Timeline** — the events in order.
+
+Tap a name for its card, with its other names, a description and its links to the other characters. Refresh it as you read on (it only sends the new pages) or delete it from the header.
+
+| Create a replay | Characters |
+|:---:|:---:|
+| ![create](./assets/magic-lens-create.png) | ![characters](./assets/magic-lens-characters.png) |
+| **A character's card** | **Places** |
+| ![card](./assets/magic-lens-card.png) | ![places](./assets/magic-lens-places.png) |
+| **Themes** | **Timeline** |
+| ![themes](./assets/magic-lens-themes.png) | ![timeline](./assets/magic-lens-timeline.png) |
+
+**From a selection:** select a name on the page and tap the Magic Lens icon in the popup: its card opens over the page.
+
+| ![magic lens](./assets/magic-lens-xray.png) | ![magic lens](./assets/magic-lens-xray-2.png) |
+|:---:|:---:|
+
+Magic Lens answers in one of three ways, set in `settings/pockobook-replay.lua` (see `examples/`):
+
+- **`server`** — your own [Magic Lens server](#servers), which runs Claude Code, the Anthropic API or an OpenAI-compatible API;
+- **`anthropic`** — Anthropic's API directly, with a key from the Console;
+- **`openai`** — any OpenAI-compatible API (for example Gemini).
+
+The model and the effort can also be chosen on the reader, in *Settings ▸ Magic Lens*.
+
+>[!Important]
+> The text of the book up to your page is sent to the AI you configure, and nowhere else. With a server, its certificate is checked before the token and the text are sent.
+
+---
+
 ### Reader screens
 
 A tap in the middle of the page opens the reader menu: a top bar (back, contents, title, search, KOReader's settings), its buttons (KOReader's bottom menu, *Bookmarks*, *Notes*, *Dictionaries*, *Book info*) and a page slider. A double tap anywhere on the page opens it too. From the menu, full-screen *Contents*, *Bookmarks* and *Book info* screens are made as the firmware's own: the system status bar, a header with *back*, and a list.
@@ -142,44 +180,6 @@ From the reader menu's *Dictionary* button: KOReader's vocabulary builder and lo
 | Vocabulary | Looked up again |
 |:---:|:---:|
 | ![dictionaries screen](./assets/dictionaries-screen.png) | ![lookup](./assets/dictionaries-lookup.png) |
-
----
-
-### Magic Lens
-
-An AI companion for the book you're reading, from the reader menu's key button. It reads the book **up to your page and no further**, so it never spoils what comes next. Five tabs:
-
-1. **Replay** — a recap of the story so far, in one paragraph.
-2. **Characters** — who's who, with how often each is mentioned.
-3. **Places** — where the story happens.
-4. **Themes** — what the book is about so far.
-5. **Timeline** — the events in order.
-
-Tap a name for its card, with its other names, a description and its links to the other characters. Refresh it as you read on (it only sends the new pages) or delete it from the header.
-
-| Create a replay | Characters |
-|:---:|:---:|
-| ![create](./assets/magic-lens-create.png) | ![characters](./assets/magic-lens-characters.png) |
-| **A character's card** | **Places** |
-| ![card](./assets/magic-lens-card.png) | ![places](./assets/magic-lens-places.png) |
-| **Themes** | **Timeline** |
-| ![themes](./assets/magic-lens-themes.png) | ![timeline](./assets/magic-lens-timeline.png) |
-
-**From a selection:** select a name on the page and tap the Magic Lens icon in the popup: its card opens over the page.
-
-| ![magic lens](./assets/magic-lens-xray.png) | ![magic lens](./assets/magic-lens-xray-2.png) |
-|:---:|:---:|
-
-Magic Lens answers in one of three ways, set in `settings/pockobook-replay.lua` (see `examples/`):
-
-- **`server`** — your own [Magic Lens server](#servers), which runs Claude Code, the Anthropic API or an OpenAI-compatible API;
-- **`anthropic`** — Anthropic's API directly, with a key from the Console;
-- **`openai`** — any OpenAI-compatible API (for example Gemini).
-
-The model and the effort can also be chosen on the reader, in *Settings ▸ Magic Lens*.
-
->[!Important]
-> The text of the book up to your page is sent to the AI you configure, and nowhere else. With a server, its certificate is checked before the token and the text are sent.
 
 ---
 
