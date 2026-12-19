@@ -62,10 +62,10 @@ if fontmap ~= nil then
 end
 
 -- KOReader's interface text at the plugin's size, as in KOReader, where the patch for that
--- is installed (patches/2-pockobook-testo-interfaccia.lua): the one patch run here, so that
+-- is installed (patches/2-pocketbook-ui-text-size.lua): the one patch run here, so that
 -- what of KOReader's an app shows (its keyboard, its dictionary window) looks as it does
 -- there
-local text_patch = "patches/2-pockobook-testo-interfaccia.lua"
+local text_patch = "patches/2-pocketbook-ui-text-size.lua"
 if require("libs/libkoreader-lfs").attributes(text_patch, "mode") == "file" then
     local patched, why = pcall(dofile, text_patch)
     if not patched then io.write("PocKoBook ", name, " app: the interface text's patch failed: ", tostring(why), "\n") end

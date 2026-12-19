@@ -1,6 +1,6 @@
 # PocketBook Suite for KOReader
 
-A personal suite that makes [KOReader](https://github.com/koreader/koreader) on a PocketBook look and behave like the PocketBook's own reader: the **PocKoBook** plugin, a few KOReader user patches, and two optional home servers.
+A personal suite that makes [KOReader](https://github.com/koreader/koreader) on a PocketBook look and behave like the PocketBook's own reader: the **PocKoBook** plugin, three home screen apps and two optional home servers. Its KOReader user patches are in a repository of their own, **[PocketBook.KOReader.patches](https://github.com/alefaraci/PocketBook.KOReader.patches)**.
 
 At its core:
 - **[PocketBook integration](#pocketbook-integration)** — the home screen, dark mode, G-sensor, panel, keyboard and Wi-Fi kept in step with KOReader.
@@ -14,13 +14,16 @@ Every part has its own switch in [`pockobook.koplugin/pockobook/features.lua`](p
 
 Tested only on a **PocketBook Era Lite (PB710)**, firmware 6.11, with **KOReader v2026.07.1**. Other PocketBook models may work. That hasn't been tried.
 
+>[!Warning]
+> The plugin works best with its **[KOReader patches](https://github.com/alefaraci/PocketBook.KOReader.patches)**, a separate repository. Without them a book opens behind KOReader's *Opening file…* message and a flash of the screen, the old book shows for a moment when another is opened from the home screen, KOReader can start in the wrong dark mode, and KOReader's own menus are bigger than the plugin's screens. Install them along with the plugin.
+
 ## Install
 
 With the reader connected over USB (it mounts as a FAT volume, the device's `/mnt/ext1`):
 
-1. **The plugin:** copy `pockobook.koplugin/` to `applications/koreader/plugins/`.
-2. **The patches** (optional): copy the files you want from `patches/` to `applications/koreader/patches/`. `2-pockobook-cambio-libro.lua` also needs `launchers/koreader.app` in place of `applications/koreader.app`: one without the other does nothing.
-3. **The apps** (optional): copy `launchers/Stats.app`, `Quotes.app` and `News.app` to `applications/`. The firmware lists them among the applications, and from there they can go in the home screen's dock.
+1. **The plugin:** unzip `pockobook.koplugin.zip` from the [latest release](https://github.com/alefaraci/pocketbook-suite/releases/latest) in `applications/koreader/plugins/` (or copy the `pockobook.koplugin/` folder of this repository there).
+2. **The patches** (recommended): from **[PocketBook.KOReader.patches](https://github.com/alefaraci/PocketBook.KOReader.patches)**, as its README says.
+3. **The apps** (optional): unzip `pockobook-apps.zip` from the [latest release](https://github.com/alefaraci/pocketbook-suite/releases/latest) in `applications/` (or copy `launchers/Stats.app`, `Quotes.app` and `News.app` there). The firmware lists them among the applications, and from there they can go in the home screen's dock.
 4. **Settings** (optional): `examples/pockobook-replay.lua` (Magic Lens) and `examples/pockobook-news.lua` (News) go in `applications/koreader/settings/`, with your own address, key or token. Use the `.lua` extension, never `.txt`: the PocketBook library lists every `.txt` file as a book.
 
 Close KOReader before you copy, then power the reader off and on (a real shutdown).
@@ -49,7 +52,7 @@ Close KOReader before you copy, then power the reader off and on (a real shutdow
 
 - **Home screen** — the book open in KOReader shows as the last one opened, with its progress. The place in an EPUB goes both ways between KOReader and the PocketBook's own reader, to the paragraph. Favourites and the *read* mark are kept the same in both. The apps sit in the dock.
 - **Turned-off screen** — the cover of the last book read (choose *book cover* for both logos in the PocketBook's settings).
-- **Dark mode** — KOReader's night mode follows the system's, both ways, and is drawn as the firmware's own apps are (needs `patches/2-pockobook-modalita-scura.lua`).
+- **Dark mode** — KOReader's night mode follows the system's, both ways, and is drawn as the firmware's own apps are (needs `2-pocketbook-dark-mode.lua` from the [patches](https://github.com/alefaraci/PocketBook.KOReader.patches)).
 - **G-sensor** — KOReader's rotation follows the PocketBook's, both ways. A book opens the way the device is held now.
 - **Panel** — a swipe down from the top of the page opens the PocketBook's panel.
 - **Keyboard** — the firmware's keyboard, wherever a book is open.
@@ -188,14 +191,14 @@ KOReader's bottom menu gets one more tab, **Font**, with the fonts you have inst
 
 ## Patches
 
-Four KOReader user patches, in `patches/`. Each one goes in `applications/koreader/patches/`:
+The KOReader user patches that go with the plugin are in their own repository, **[PocketBook.KOReader.patches](https://github.com/alefaraci/PocketBook.KOReader.patches)**:
 
 | Patch | What it does |
 | --- | --- |
-| `2-pockobook-apertura-senza-avviso.lua` | No "Opening file…" message in the middle of the screen while a book opens |
-| `2-pockobook-cambio-libro.lua` | No old book on the screen when another one is opened from the home screen with KOReader running (needs `launchers/koreader.app`) |
-| `2-pockobook-modalita-scura.lua` | KOReader starts in the PocketBook's dark mode as it is now |
-| `2-pockobook-testo-interfaccia.lua` | KOReader's interface text at the size of the plugin's |
+| `2-pocketbook-no-opening-notice.lua` | No *Opening file…* message in the middle of the screen while a book opens, and no flash when it appears |
+| `2-pocketbook-book-switch.lua` | No old book on the screen when another one is opened from the home screen with KOReader running (with its changed `koreader.app`) |
+| `2-pocketbook-dark-mode.lua` | KOReader starts in the PocketBook's dark mode as it is now (needs this plugin) |
+| `2-pocketbook-ui-text-size.lua` | KOReader's interface text at the size of the plugin's; the Stats, Quotes and News apps use it too |
 
 ## Servers
 
@@ -217,4 +220,4 @@ The plugin's tests run with LuaJIT off the reader, against a stand-in for KORead
 
 ## Licence
 
-MIT, see `LICENSE`. The plugin started from [PocketBook UI](https://github.com/cooperaj/pbui.koplugin) by Adam Buntain-Cooper (MIT). `launchers/koreader.app` is KOReader's launcher, changed (AGPL-3.0). The firmware's icons are read from the reader's own theme while the plugin runs. None of them are in this repository.
+MIT, see `LICENSE`. The plugin started from [PocketBook UI](https://github.com/cooperaj/pbui.koplugin) by Adam Buntain-Cooper (MIT). The firmware's icons are read from the reader's own theme while the plugin runs. None of them are in this repository.

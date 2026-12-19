@@ -175,7 +175,7 @@ return {
     system_night = true,
     -- With system_night: dark as the firmware's own apps are. KOReader draws light and the
     -- firmware inverts the screen while the system's dark mode is on. Needs
-    -- patches/2-pockobook-modalita-scura.lua. Off: KOReader darkens its own screen memory.
+    -- 2-pocketbook-dark-mode.lua (PocketBook.KOReader.patches). Off: KOReader darkens its own screen memory.
     native_dark = true,
     -- KOReader's turning of the screen with the device is kept the same as the
     -- PocketBook's G-Sensor (its panel's shortcut), both ways (systemgsensor.lua).

@@ -96,17 +96,15 @@ for app, wanted in pairs{ statsapp = "pockobook/statsscreen", quotesapp = "pocko
     assert(started == wanted and module[started], app .. ".lua starts " .. tostring(started) .. ", not " .. wanted)
 end
 
--- Every switch that main.lua, the modules and the patches read is in features.lua, and
--- every one there is read by one of them
+-- Every switch that main.lua and the modules read is in features.lua, and
+-- every one there is read by one of them, or by a patch of PocketBook.KOReader.patches
+-- (a repository of its own)
 local Features = require("pockobook/features")
 local paths = { "pockobook.koplugin/main.lua" }
 for _i, name in ipairs(names) do
     if name ~= "main" then paths[#paths + 1] = "pockobook.koplugin/" .. name .. ".lua" end
 end
-for file in io.popen("ls patches"):lines() do
-    if file:match("%.lua$") then paths[#paths + 1] = "patches/" .. file end
-end
-local read = {}
+local read = { native_dark = "2-pocketbook-dark-mode.lua (PocketBook.KOReader.patches)" }
 for _i, path in ipairs(paths) do
     local file = assert(io.open(path))
     local text = file:read("*a")

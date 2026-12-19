@@ -27,7 +27,5 @@ Parts of this repository carry their own notices:
 - pockobook.koplugin/ started from PocketBook UI (cooperaj/pbui.koplugin,
   0.10.0-beta), MIT License, Copyright (c) 2026 Adam Buntain-Cooper: its
   notice is pockobook.koplugin/LICENSE.
-- launchers/koreader.app is KOReader's own PocketBook launcher, changed;
-  KOReader is licensed under the GNU AGPL v3.
 - tests/data/Italian.pattern: see tests/data/hyphenation-patterns-licence.md.
 - server/news/fonts/: Gentium Book Plus, SIL Open Font License (OFL.txt).

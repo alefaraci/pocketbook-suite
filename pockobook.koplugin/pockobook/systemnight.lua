@@ -1,7 +1,7 @@
 --[[--
 KOReader's night mode kept the same as the PocketBook's own dark mode (the system panel's
 DARKmode, `screen_mode_inverted` in global.cfg), both ways:
-- as KOReader starts (patches/2-pockobook-modalita-scura.lua, before anything is drawn),
+- as KOReader starts (2-pocketbook-dark-mode.lua (PocketBook.KOReader.patches), before anything is drawn),
   when a book opens, and when the device wakes, KOReader takes the system's setting;
 - whenever KOReader's night mode changes (its menu, the plugin's panel, auto warmth's
   schedule), the system's is set the same, so going back to the system isn't a sudden
@@ -57,7 +57,7 @@ function SystemNight.wanted(kept)
 end
 
 --- The screen (KOReader's Device.screen) turned to that, before anything is drawn on it: as
---- KOReader starts (patches/2-pockobook-modalita-scura.lua) and in the Stats app, which
+--- KOReader starts (2-pocketbook-dark-mode.lua (PocketBook.KOReader.patches)) and in the Stats app, which
 --- have no reader to tell. True if it was turned.
 function SystemNight.match(screen, kept)
     if SystemNight.wanted(kept) == (screen.night_mode == true) then return false end
@@ -107,7 +107,7 @@ function SystemNight.native(screen)
     return true
 end
 
---- The same for KOReader itself (patches/2-pockobook-modalita-scura.lua, as it starts and
+--- The same for KOReader itself (2-pocketbook-dark-mode.lua (PocketBook.KOReader.patches), as it starts and
 --- before anything is drawn; the plugin's switch native_dark). KOReader knows devices whose
 --- hardware inverts the screen (Device:canHWInvert): its night mode is then only a flag, by
 --- which it keeps pictures in their own colours, and its screen's memory stays plain. The
