@@ -4,8 +4,8 @@ A personal suite that makes [KOReader](https://github.com/koreader/koreader) on 
 
 At its core:
 - **[PocketBook integration](#pocketbook-integration)** — the home screen, dark mode, G-sensor, panel, keyboard and Wi-Fi kept in step with KOReader.
-- **Three home screen apps** — **[Stats](#stats)** (reading statistics), **[Quotes](#quotes)** (every book's highlights and notes) and **[News](#news)** (a daily newspaper edition).
-- **[Magic Lens](#magic-lens)** — an AI recap of the book *so far*, with its characters, places, themes and timeline. No spoilers past your page.
+- **Three home screen apps** — **[Stats](#stats)** (reading statistics), **[Quotes](#quotes)** (every book's highlights and notes) and **[News](#news)** (a daily newspaper edition, written by **Claude Code** on your own server).
+- **[Magic Lens](#magic-lens)** — an AI recap of the book *so far*, with its characters, places, themes and timeline, written by **Claude Code** on your own server (or an AI API). No spoilers past your page.
 - **[Reader screens](#reader-screens)** — PocketBook-style *Contents*, *Bookmarks* and *Book info* screens over KOReader's reading view, with a slim bottom bar and a bigger dog-ear.
 - **[Selection popup](#selection-popup)** — one row of icons on a selection: *Highlight*, *Note*, *Wikipedia*, *Translate*, *Dictionary*, *Magic Lens*.
 - **[Dictionary](#dictionary)** — the firmware's dictionary look, with Wikipedia one tap away and a *Dictionaries* screen for your vocabulary.
@@ -35,8 +35,8 @@ Close KOReader before you copy, then power the reader off and on (a real shutdow
 | [**PocketBook integration**](#pocketbook-integration) | Home screen, dark mode, G-sensor, panel, keyboard, status bar, light, Wi-Fi |
 | [**Stats**](#stats) | Home screen app: reading time, goals, streaks, a 6-month calendar and per-book statistics with a cover flow |
 | [**Quotes**](#quotes) | Home screen app: every book's highlights, notes and vocabulary words, opened in the book at the note |
-| [**News**](#news) | Home screen app: a daily newspaper edition built by your own server from RSS feeds |
-| [**Magic Lens**](#magic-lens) | AI **recap**, **characters**, **places**, **themes** and **timeline** up to your page; a card from a selected name |
+| [**News**](#news) | Home screen app: a daily newspaper edition, written by **Claude Code** on your own server from RSS feeds |
+| [**Magic Lens**](#magic-lens) | **Recap**, **characters**, **places**, **themes** and **timeline** up to your page, by **Claude Code** on your own server (or an AI API); a card from a selected name |
 | [**Reader screens**](#reader-screens) | **Contents**, **Bookmarks** and **Book info** in the firmware's style; slim bottom bar; bigger dog-ear |
 | [**Selection popup**](#selection-popup) | One row of icons on a selection, instead of KOReader's menu of buttons |
 | [**Dictionary**](#dictionary) | Firmware-style dictionary window, with a **Wikipedia** button and the vocabulary builder |
@@ -91,6 +91,9 @@ Every book's highlights and notes in one app, like the PocketBook's own *Notes* 
 
 A daily newspaper on the reader. Your own [News server](#servers) reads your RSS feeds, groups the same story from several sources, and has Claude Code write each article in your language, with a photo. The app downloads the edition and shows it as a newspaper: a front page with the lead story, the sections and the news in brief, an index by section, and articles laid out in columns.
 
+>[!Important]
+> News needs **[Claude Code](https://github.com/anthropics/claude-code)** on the server, signed in with a **Claude subscription**: its token (from `claude setup-token`) goes in the server's `claude.env` as `CLAUDE_CODE_OAUTH_TOKEN`. Each edition uses the subscription's limits.
+
 | Front page | Index |
 |:---:|:---:|
 | ![news](./assets/news.png) | ![news index](./assets/news-index.png) |
@@ -124,7 +127,7 @@ Tap a name for its card, with its other names, a description and its links to th
 
 Magic Lens answers in one of three ways, set in `settings/pockobook-replay.lua` (see `examples/`):
 
-- **`server`** — your own [Magic Lens server](#servers), which runs Claude Code, the Anthropic API or an OpenAI-compatible API;
+- **`server`** — your own [Magic Lens server](#servers), which runs **Claude Code** with a Claude subscription (its `claude` engine, the default), or the Anthropic API or an OpenAI-compatible API;
 - **`anthropic`** — Anthropic's API directly, with a key from the Console;
 - **`openai`** — any OpenAI-compatible API (for example Gemini).
 
@@ -204,8 +207,9 @@ The KOReader user patches that go with the plugin are in their own repository, *
 
 Both are Python 3 programs that run under systemd. The `server/deploy/` folder has example settings (`config.example.json`, `news-config.example.json`), the systemd units and the scripts that copy them into a Proxmox LXC container (`HOST=<proxmox host> CT=<container> sh server/deploy/deploy-magic-lens.sh`, and `deploy-news.sh`). Put them behind HTTPS: the plugin only talks to `https://` addresses and checks the certificate.
 
-- **Magic Lens** (`server/magic_lens`) uses only the standard library: `python3 -m magic_lens --config /etc/magic-lens/config.json`. It answers with Claude Code, the Anthropic API or an OpenAI-compatible API (`engine` in the settings).
-- **News** (`server/news`) needs `server/news/requirements.txt`: `python3 -m news --config /etc/news/config.json`.
+- **Magic Lens** (`server/magic_lens`) uses only the standard library: `python3 -m magic_lens --config /etc/magic-lens/config.json`. It answers with Claude Code (`"engine": "claude"`, the default in the example settings), the Anthropic API or an OpenAI-compatible API.
+- **Claude Code** runs headless, with a short list of tools and no shell, signed in with a Claude subscription's token (`claude setup-token`), kept in `/etc/magic-lens/claude.env` and `/etc/news/claude.env` as `CLAUDE_CODE_OAUTH_TOKEN` (root only, see the systemd units).
+- **News** (`server/news`) needs `server/news/requirements.txt` and Claude Code: `python3 -m news --config /etc/news/config.json`.
 
 ## Tests
 
