@@ -33,7 +33,7 @@ Close KOReader before you copy, then power the reader off and on (a real shutdow
 | [**Selection popup**](#selection-popup) | One row of icons on a selection, instead of KOReader's menu of buttons |
 | [**Dictionary**](#dictionary) | Firmware-style dictionary window, with a **Wikipedia** button and the vocabulary builder |
 | [**Dictionaries screen**](#dictionaries-screen) | The vocabulary of the open book, of every book, and the lookup history |
-| [**Magic Lens**](#magic-lens) | AI **recap**, **characters**, **places**, **themes** and **timeline** up to your page; an X-Ray card from a selection |
+| [**Magic Lens**](#magic-lens) | AI **recap**, **characters**, **places**, **themes** and **timeline** up to your page; a card from a selected name |
 | [**Stats**](#stats) | Home screen app: reading time, goals, streaks, a 6-month calendar and per-book statistics with a cover flow |
 | [**Quotes**](#quotes) | Home screen app: every book's highlights, notes and vocabulary words, opened in the book at the note |
 | [**News**](#news) | Home screen app: a daily newspaper edition built by your own server from RSS feeds |
@@ -113,9 +113,9 @@ Tap a name for its card, with its other names, a description and its links to th
 | **Themes** | **Timeline** |
 | ![themes](./assets/magic-lens-themes.png) | ![timeline](./assets/magic-lens-timeline.png) |
 
-**X-Ray from a selection:** select a name on the page and tap the Magic Lens icon in the popup: its card opens over the page.
+**From a selection:** select a name on the page and tap the Magic Lens icon in the popup: its card opens over the page.
 
-| ![x-ray](./assets/magic-lens-xray.png) | ![x-ray](./assets/magic-lens-xray-2.png) |
+| ![magic lens](./assets/magic-lens-xray.png) | ![magic lens](./assets/magic-lens-xray-2.png) |
 |:---:|:---:|
 
 Magic Lens answers in one of three ways, set in `settings/pockobook-replay.lua` (see `examples/`):
