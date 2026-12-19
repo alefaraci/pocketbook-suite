@@ -128,7 +128,7 @@ local function trial()
     end
 
     -- Editions: the server's example, as another id, with or without its photos --------------------
-    local example = assert(slurp("server/tests/news_fixtures/edizione-esempio.json"))
+    local example = assert(slurp("server/tests/news_fixtures/example-edition.json"))
     local PHOTOS = {}
     for _id, article in pairs(assert(NewsEdition.read(example)).by_id) do
         if article.photo then PHOTOS[#PHOTOS + 1] = article.photo.file end

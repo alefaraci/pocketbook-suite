@@ -51,7 +51,7 @@ local NewsFonts = require("pockobook/newsfonts")
 local NewsHyphen = require("pockobook/newshyphen")
 
 local italian = assert(NewsHyphen.load("tests/data/Italian.pattern"))
-local file = assert(io.open("server/tests/news_fixtures/edizione-esempio.json", "rb"))
+local file = assert(io.open("server/tests/news_fixtures/example-edition.json", "rb"))
 local example = file:read("*a")
 file:close()
 local edition = assert(NewsEdition.read(example))

@@ -202,7 +202,7 @@ Four KOReader user patches, in `patches/`. Each one goes in `applications/koread
 
 ## Servers
 
-Both are Python 3 programs that run under systemd. The `server/deploy/` folder has example settings (`config.example.json`, `news-config.example.json`), the systemd units and the scripts that copy them into a Proxmox LXC container (`HOST=<proxmox host> CT=<container> sh server/deploy/posa.sh`, and `posa-news.sh`). Put them behind HTTPS: the plugin only talks to `https://` addresses and checks the certificate.
+Both are Python 3 programs that run under systemd. The `server/deploy/` folder has example settings (`config.example.json`, `news-config.example.json`), the systemd units and the scripts that copy them into a Proxmox LXC container (`HOST=<proxmox host> CT=<container> sh server/deploy/deploy-magic-lens.sh`, and `deploy-news.sh`). Put them behind HTTPS: the plugin only talks to `https://` addresses and checks the certificate.
 
 - **Magic Lens** (`server/magic_lens`) uses only the standard library: `python3 -m magic_lens --config /etc/magic-lens/config.json`. It answers with Claude Code, the Anthropic API or an OpenAI-compatible API (`engine` in the settings).
 - **News** (`server/news`) needs `server/news/requirements.txt`: `python3 -m news --config /etc/news/config.json`.

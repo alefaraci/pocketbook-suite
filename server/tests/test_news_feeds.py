@@ -120,7 +120,7 @@ class EntriesTest(unittest.TestCase):
 
     def test_a_badly_made_feed(self):
         src = source("strano", "https://www.strano.it/feed/")
-        items = feeds.entries(src, fixture("feed-strano.xml"), NOW, CONFIG)
+        items = feeds.entries(src, fixture("feed-odd.xml"), NOW, CONFIG)
         by_url = {item["url"]: item for item in items}
         self.assertEqual(len(items), len(by_url))  # the same article twice is there once
         self.assertEqual(set(by_url), {
@@ -191,7 +191,7 @@ class EntriesTest(unittest.TestCase):
         self.assertEqual(items[0]["id"], hashlib.sha256(b"https://s.it/a").hexdigest()[:16])
 
     def test_a_page_is_not_a_feed(self):
-        for body in (fixture("sito.html"), b"", b"{\"items\": []}", b"\x00\xff\xfe nonsense",
+        for body in (fixture("site.html"), b"", b"{\"items\": []}", b"\x00\xff\xfe nonsense",
                      b"just some words"):
             with self.assertRaises(feeds.NotAFeed, msg=body[:20]):
                 feeds.entries(source(), body, NOW, CONFIG)
@@ -250,7 +250,7 @@ class LinksTest(unittest.TestCase):
 
     def links(self, seen=(), **config):
         src = source("sito", self.BASE, kind="site", theme=None)
-        return feeds.links(src, fixture("sito.html"), self.BASE, set(seen), NOW,
+        return feeds.links(src, fixture("site.html"), self.BASE, set(seen), NOW,
                            dict(CONFIG, **config))
 
     def test_the_articles_of_the_same_site(self):
@@ -418,7 +418,7 @@ class DecodeTest(unittest.TestCase):
 
 class FeedLinksTest(unittest.TestCase):
     def test_the_declared_feeds(self):
-        self.assertEqual(feeds.feed_links(fixture("sito.html"), "https://www.sito.it/"),
+        self.assertEqual(feeds.feed_links(fixture("site.html"), "https://www.sito.it/"),
                          ["https://www.sito.it/feed/", "https://www.sito.it/atom.xml"])
 
     def test_none(self):
@@ -468,7 +468,7 @@ class CollectTest(unittest.TestCase):
         return {self.RSS: ok(self.RSS, fixture("feed-rss.xml")),
                 "https://www.rotta.it/feed/": FetchError("http_500"),
                 self.ATOM: ok(self.ATOM, fixture("feed-atom.xml")),
-                self.SITE: ok(self.SITE, fixture("sito.html"))}
+                self.SITE: ok(self.SITE, fixture("site.html"))}
 
     def test_a_failing_source_does_not_stop_the_others(self):
         get = FakeGet(self.answers())
@@ -501,7 +501,7 @@ class CollectTest(unittest.TestCase):
 
     def test_a_page_given_as_a_feed(self):
         srcs = [source("finta", self.SITE), source("esempio", self.RSS)]
-        get = FakeGet({self.SITE: ok(self.SITE, fixture("sito.html")),
+        get = FakeGet({self.SITE: ok(self.SITE, fixture("site.html")),
                        self.RSS: ok(self.RSS, fixture("feed-rss.xml"))})
         items, failures, state = feeds.collect(srcs, CONFIG, get, {}, NOW)
         self.assertEqual(failures, [{"source": "finta", "error": "not_a_feed"}])
@@ -557,7 +557,7 @@ class CollectTest(unittest.TestCase):
         self.assertEqual(state, {})
 
     def test_a_site_is_not_read_twice(self):
-        get = FakeGet({self.SITE: ok(self.SITE, fixture("sito.html"))})
+        get = FakeGet({self.SITE: ok(self.SITE, fixture("site.html"))})
         srcs = [source("sito", self.SITE, kind="site")]
         items, _, state = feeds.collect(srcs, CONFIG, get, {}, NOW)
         self.assertEqual(len(items), 5)
@@ -568,7 +568,7 @@ class CollectTest(unittest.TestCase):
 
     def test_seen_keeps_the_last_500(self):
         old = ["https://www.sito.it/vecchia/%d" % i for i in range(600)]
-        get = FakeGet({self.SITE: ok(self.SITE, fixture("sito.html"))})
+        get = FakeGet({self.SITE: ok(self.SITE, fixture("site.html"))})
         srcs = [source("sito", self.SITE, kind="site")]
         items, _, state = feeds.collect(srcs, CONFIG, get,
                                         {"sito": {"etag": None, "modified": None, "seen": old}}, NOW)

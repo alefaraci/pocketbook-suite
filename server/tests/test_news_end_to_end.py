@@ -25,7 +25,7 @@ from unittest import mock
 
 from PIL import Image
 
-from news import app, clean, config, fonti_page, pipeline, saved, sources, store
+from news import app, clean, config, sources_page, pipeline, saved, sources, store
 from news.fetch import FetchError, Response
 from news.jobs import Jobs
 
@@ -181,7 +181,7 @@ class EndToEndTest(unittest.TestCase):
                          threads=False, zone=datetime.timezone.utc)
         self.now = NOW
         self.addCleanup(self.jobs.close)
-        pages = fonti_page.FontiPage(
+        pages = sources_page.SourcesPage(
             self.config, self.store.sources_path, get=self.web.get, clock=lambda: NOW,
             last_failures=lambda: self.store.state_get().get("source_failures"))
         self.server = app.make_server(self.config, self.jobs, self.store, pages)

@@ -43,7 +43,7 @@ def meta(key, value, attribute="property"):
 
 class ArticleTest(unittest.TestCase):
     def test_the_article_of_the_fixture(self):
-        result = extract.article(fixture("articolo.html"), URL)
+        result = extract.article(fixture("article.html"), URL)
         self.assertEqual(set(result), FIELDS)
         self.assertEqual(result["title"], "La Bce lascia i tassi fermi")
         self.assertEqual(result["paragraphs"], PARAGRAPHS)
@@ -53,12 +53,12 @@ class ArticleTest(unittest.TestCase):
             self.assertNotIn(unwanted, result["text"])
 
     def test_the_photo_is_og_image_made_whole(self):
-        result = extract.article(fixture("articolo.html"), URL)
+        result = extract.article(fixture("article.html"), URL)
         self.assertEqual(result["photo"], "https://www.esempio.it/immagini/2026/12/bce-apertura.jpg")
 
     def test_a_page_without_an_article(self):
         # A site's front page: titles that are links, and pictures in the body only.
-        result = extract.article(fixture("sito.html"), "https://www.sito.it/")
+        result = extract.article(fixture("site.html"), "https://www.sito.it/")
         self.assertEqual(result, {"title": "Sito: le notizie di oggi", "paragraphs": [], "text": "",
                                   "photo": None})
 
@@ -160,10 +160,10 @@ class PhotoTest(unittest.TestCase):
 class HostilePageTest(unittest.TestCase):
     def test_bytes_that_name_a_file_are_not_opened(self):
         with tempfile.TemporaryDirectory() as folder:
-            path = os.path.join(folder, "articolo.html")
+            path = os.path.join(folder, "article.html")
             with open(path, "wb") as f:
-                f.write(fixture("articolo.html"))
-            written = extract.article(fixture("articolo.html"), URL)["paragraphs"]
+                f.write(fixture("article.html"))
+            written = extract.article(fixture("article.html"), URL)["paragraphs"]
             self.assertTrue(written)
             for body in (path.encode("utf-8"), ("file://" + path).encode("utf-8")):
                 result = extract.article(body, URL)
@@ -241,7 +241,7 @@ class HostilePageTest(unittest.TestCase):
 
     def test_an_error_inside_html_parser_is_no_title_and_no_photo(self):
         with mock.patch.object(extract._Head, "feed", side_effect=AssertionError("<![")):
-            result = extract.article(fixture("articolo.html"), URL)
+            result = extract.article(fixture("article.html"), URL)
         self.assertIsNone(result["title"])
         self.assertIsNone(result["photo"])
         # The text comes from trafilatura, which does not depend on it; with no title known,
@@ -277,7 +277,7 @@ class HostilePageTest(unittest.TestCase):
 
     def test_an_error_inside_trafilatura_is_no_article(self):
         with mock.patch("trafilatura.extract", side_effect=RecursionError("deep")):
-            result = extract.article(fixture("articolo.html"), URL)
+            result = extract.article(fixture("article.html"), URL)
         self.assertEqual(result["paragraphs"], [])
         self.assertEqual(result["text"], "")
         # The photo and the title come from the page's head, not from trafilatura.

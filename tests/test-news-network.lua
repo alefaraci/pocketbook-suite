@@ -229,7 +229,7 @@ local function slurp(path)
     file:close()
     return data
 end
-local example = assert(slurp("server/tests/news_fixtures/edizione-esempio.json"))
+local example = assert(slurp("server/tests/news_fixtures/example-edition.json"))
 local ID = "2026-12-15-0630"
 local ID2 = "2026-12-15-1830"
 local function edition(id, change)

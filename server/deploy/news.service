@@ -1,4 +1,4 @@
-# PocKoBook News server. Installed by server/deploy/posa-news.sh as
+# PocKoBook News server. Installed by server/deploy/deploy-news.sh as
 # /etc/systemd/system/news.service. Settings: /etc/news/config.json (root:news 0640);
 # Claude Code's token: /etc/news/claude.env (root 0600, CLAUDE_CODE_OAUTH_TOKEN=...).
 #

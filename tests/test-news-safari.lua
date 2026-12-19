@@ -143,7 +143,7 @@ end
 
 -- join -----------------------------------------------------------------------------------------------
 do
-    local source = assert(io.open("server/tests/news_fixtures/edizione-esempio.json", "rb"))
+    local source = assert(io.open("server/tests/news_fixtures/example-edition.json", "rb"))
     local text = source:read("*a")
     source:close()
     local edition, as_it_was = assert(NewsEdition.read(text)), assert(NewsEdition.read(text))

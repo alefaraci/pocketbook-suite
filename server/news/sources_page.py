@@ -21,7 +21,7 @@ a removal; nothing else is answered here.
   only), and fetched only by the `get` given, which checks again by itself.
 - The page: every value goes through `_e`, in text and in attributes. No script, nothing
   loaded from elsewhere, and the headers say so. Its style is Tailwind's, compiled on the Mac
-  (strumenti/fonti-css) into fonti_css.py and written in the page: a class new here has no
+  (strumenti/fonti-css) into sources_css.py and written in the page: a class new here has no
   style until that is run again. A form posts to /fonti with the place of the page it is
   about after a `#`, which a browser keeps through the answer's redirect: the page comes back
   where it was, and no header says where. Nothing typed, saved or fetched goes into a
@@ -45,7 +45,7 @@ import unicodedata
 from urllib.parse import parse_qsl, urlsplit
 
 from . import feeds, fetch, sources
-from .fonti_css import STYLE
+from .sources_css import STYLE
 
 log = logging.getLogger(__name__)
 
@@ -747,7 +747,7 @@ def _send(handler, status, page, headers=(), close=False):
                        close)
 
 
-class FontiPage:
+class SourcesPage:
     def __init__(self, config, sources_path, get=fetch.get, clock=time.time,
                  last_failures=None):
         """`get` has fetch.get's signature and is what a test of a source downloads with;

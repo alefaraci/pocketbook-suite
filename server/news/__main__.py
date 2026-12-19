@@ -14,7 +14,7 @@ import logging
 import signal
 import sys
 
-from . import app, config as settings, fonti_page, jobs, pipeline, saved, store
+from . import app, config as settings, sources_page, jobs, pipeline, saved, store
 
 log = logging.getLogger("news")  # not __name__: run with -m, that is "__main__"
 
@@ -77,7 +77,7 @@ def main(argv=None):
     # The port before the jobs: with the port in use no scheduled job starts, only to be cut
     # short when the service gives up (and again at each restart).
     try:
-        page = fonti_page.FontiPage(
+        page = sources_page.SourcesPage(
             config, data.sources_path,
             last_failures=lambda: data.state_get().get("source_failures"))
         server = app.make_server(config, None, data, page)

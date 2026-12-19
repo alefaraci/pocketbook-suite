@@ -337,7 +337,7 @@ local function trial()
         end
     end
 
-    local example = slurp("server/tests/news_fixtures/edizione-esempio.json")
+    local example = slurp("server/tests/news_fixtures/example-edition.json")
     local function exampleAs(id)
         local e = json.decode(example)
         e.id = id

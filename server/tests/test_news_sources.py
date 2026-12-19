@@ -10,7 +10,7 @@ from unittest import mock
 from news import sources
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STARTING = os.path.join(HERE, "..", "deploy", "fonti-iniziali.json")
+STARTING = os.path.join(HERE, "..", "deploy", "starting-sources.json")
 
 STARTING_THEMES = ["politica", "estero", "cronaca", "economia", "tecnologia", "ai", "scienza",
                    "spazio", "auto-elettriche", "cultura", "libri", "formula-1",

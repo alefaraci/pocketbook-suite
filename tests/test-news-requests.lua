@@ -320,7 +320,7 @@ for _i, k in ipairs(keys_of_job) do
 end
 
 -- The edition and a photo
-local file = assert(io.open("server/tests/news_fixtures/edizione-esempio.json", "rb"))
+local file = assert(io.open("server/tests/news_fixtures/example-edition.json", "rb"))
 local edition_text = file:read("*a")
 file:close()
 local ed = NewsClient.read("edition", 200, edition_text)

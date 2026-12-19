@@ -59,7 +59,7 @@ local NewsText = require("pockobook/newstext")
 local loaded, NewsIndex = pcall(require, "pockobook/newsindex")
 check(loaded, "the index's module: " .. tostring(NewsIndex))
 
-local file = assert(io.open("server/tests/news_fixtures/edizione-esempio.json", "rb"))
+local file = assert(io.open("server/tests/news_fixtures/example-edition.json", "rb"))
 local example = assert(NewsEdition.read(file:read("*a")))
 file:close()
 

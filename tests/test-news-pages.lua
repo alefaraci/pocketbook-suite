@@ -56,7 +56,7 @@ local NewsFonts = require("pockobook/newsfonts")
 local NewsLayout = require("pockobook/newslayout")
 local Theme = kit.Theme
 
-local file = assert(io.open("server/tests/news_fixtures/edizione-esempio.json", "rb"))
+local file = assert(io.open("server/tests/news_fixtures/example-edition.json", "rb"))
 local example_text = file:read("*a")
 file:close()
 local example = assert(NewsEdition.read(example_text))

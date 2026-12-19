@@ -7,7 +7,7 @@ import unittest
 from news import edition
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-GOLDEN = os.path.join(HERE, "news_fixtures", "edizione-esempio.json")
+GOLDEN = os.path.join(HERE, "news_fixtures", "example-edition.json")
 
 NOW = 1797312600  # 2026-12-15 06:30 in Amsterdam
 THEMES = [{"id": "politica", "name": "Politica"}, {"id": "estero", "name": "Estero"},
@@ -1285,7 +1285,7 @@ def golden_written():
 
 
 class GoldenTest(unittest.TestCase):
-    """edizione-esempio.json is what `build` makes of the golden stories, front page included.
+    """example-edition.json is what `build` makes of the golden stories, front page included.
 
     To make it again, after a change to the stories or to what `build` makes: delete the file
     and run this test, which writes it and fails once; read the difference, run the test again
@@ -1298,7 +1298,7 @@ class GoldenTest(unittest.TestCase):
         if not os.path.exists(GOLDEN):
             with open(GOLDEN, "w", encoding="utf-8", newline="\n") as f:
                 f.write(json.dumps(built, ensure_ascii=False, allow_nan=False, indent=2) + "\n")
-            self.fail("edizione-esempio.json was missing: written now from the fixed data; "
+            self.fail("example-edition.json was missing: written now from the fixed data; "
                       "check it, commit it and run the tests again")
         with open(GOLDEN, "rb") as f:
             saved = strict_loads(f.read())

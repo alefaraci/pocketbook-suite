@@ -1,5 +1,5 @@
 -- PocKoBook: reading an edition of the News app (pockobook/newsedition.lua) off the reader:
--- the server's own example edition (server/tests/news_fixtures/edizione-esempio.json, the
+-- the server's own example edition (server/tests/news_fixtures/example-edition.json, the
 -- file its tests check), and from it editions that are broken, of a newer version, at the
 -- edges of what the server sends or with fields the app doesn't know. Then the labels made
 -- from an edition's times, in the plugin's Italian.
@@ -24,7 +24,7 @@ local json = package.loaded["json"]
 
 local NewsEdition = require("pockobook/newsedition")
 
-local file = assert(io.open("server/tests/news_fixtures/edizione-esempio.json", "rb"))
+local file = assert(io.open("server/tests/news_fixtures/example-edition.json", "rb"))
 local example = file:read("*a")
 file:close()
 

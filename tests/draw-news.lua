@@ -654,7 +654,7 @@ local function slurp(path)
     file:close()
     return data
 end
-local edition_file = saved_there and "server/tests/news_fixtures/edizione-esempio.json" or edition_dir .. "/edizione.json"
+local edition_file = saved_there and "server/tests/news_fixtures/example-edition.json" or edition_dir .. "/edizione.json"
 local text = slurp(edition_file)
 local edition, why = F.NewsEdition.read(text)
 if not edition then fail("the edition doesn't read: " .. tostring(why)) end

@@ -1,7 +1,7 @@
 """The sources page, /fonti: through the real service, and its pure parts by themselves.
 
 The service is the real one, on 127.0.0.1 port 0, with a real Store in a temporary folder
-and the real FontiPage. Nothing reaches the network: `get` is a fake that answers from a
+and the real SourcesPage. Nothing reaches the network: `get` is a fake that answers from a
 table, and the resolver is a stand-in that knows a few names and numeric addresses (so the
 real fetch.check_url runs, on made-up names). Every answer is checked for the token, and
 every HTML answer for the page's headers; when a test ends, nothing was written to stderr
@@ -31,7 +31,7 @@ from html.parser import HTMLParser
 from unittest import mock
 from urllib.parse import urlencode
 
-from news import app, feeds, fetch, fonti_page, sources, store
+from news import app, feeds, fetch, sources_page, sources, store
 
 TOKEN = "test-token-" + "y" * 29  # 40 characters, obviously fake
 SECRET = "very-private-detail"
@@ -299,7 +299,7 @@ class PageCase(Quiet):
         self.path = self.store.sources_path
         self.get = FakeGet()
         self.last_failures = None  # what the state keeps, or an exception to raise
-        self.page = fonti_page.FontiPage(self.config, self.path, get=self.get,
+        self.page = sources_page.SourcesPage(self.config, self.path, get=self.get,
                                          clock=lambda: NOW, last_failures=self.ask_failures)
         self.server = app.make_server(self.config, FakeJobs(), self.store, self.page)
         self.port = self.server.server_address[1]
@@ -792,7 +792,7 @@ class SourcesTest(PageCase):
     def test_every_form_of_the_page_is_accepted(self):
         self.put(good())
         shape = Shape(self.html()[1])
-        self.get.page("https://www.ilpost.it", fixture("sito.html"))
+        self.get.page("https://www.ilpost.it", fixture("site.html"))
         self.get.page("https://www.ilsole24ore.com/rss/economia.xml", fixture("feed-rss.xml"))
         self.get.page("http://anthropic.com/news", b"<html></html>")
         self.assertEqual(len(shape.forms), 3 * 4 + 1 + 3 * 4 + 1)
@@ -992,8 +992,8 @@ class LastFailuresTest(PageCase):
 
     def test_every_code_has_the_words_of_the_test(self):
         self.put(good())
-        for code, says in list(fonti_page.PROBLEMS.items()) + [
-                ("http_500", fonti_page.HTTP_PROBLEM), ("mai_visto", fonti_page.OTHER_PROBLEM)]:
+        for code, says in list(sources_page.PROBLEMS.items()) + [
+                ("http_500", sources_page.HTTP_PROBLEM), ("mai_visto", sources_page.OTHER_PROBLEM)]:
             self.last_failures = {"at": NOW, "sources": {"il-post": code}}
             self.assertEqual(self.lines(self.html()[1]),
                              {"il-post": "%s: %s (%s)." % (self.SAID, says, code)})
@@ -1028,7 +1028,7 @@ class LastFailuresTest(PageCase):
     def test_it_stays_after_a_test_and_after_a_refused_form(self):
         self.put(good())
         self.last_failures = {"at": NOW, "sources": {"il-post": "http_403"}}
-        self.get.page("https://www.ilpost.it", fixture("sito.html"))
+        self.get.page("https://www.ilpost.it", fixture("site.html"))
         status, page = self.post("test", id="il-post")
         self.assertEqual(status, 200)
         self.assertEqual(list(self.lines(page)), ["il-post"])
@@ -1041,9 +1041,9 @@ class LastFailuresTest(PageCase):
 
     def test_without_anyone_to_ask(self):
         self.put(good())
-        self.page._last_failures = None  # as FontiPage is made without the argument
+        self.page._last_failures = None  # as SourcesPage is made without the argument
         self.assertEqual(self.said(self.html()[1]), 0)
-        page = fonti_page.FontiPage(self.config, self.path)
+        page = sources_page.SourcesPage(self.config, self.path)
         self.assertIsNone(page._last_failures)
 
 
@@ -1234,7 +1234,7 @@ class ConfirmTest(PageCase):
             self.asked({"action": "theme-delete", "id": "ai"}, self.THEME % "AI")
 
     def test_confirm_is_ignored_by_every_other_action(self):
-        self.get.page("https://www.ilpost.it", fixture("sito.html"))
+        self.get.page("https://www.ilpost.it", fixture("site.html"))
         for confirm in ("yes", "no", ""):
             self.put(good())
             self.changed("source-toggle", id="il-post", confirm=confirm)
@@ -1292,7 +1292,7 @@ class TryTest(PageCase):
         self.assertNotIn("T" * 301, page)
 
     def test_page_with_declared_feeds(self):
-        self.get.page("https://www.ilpost.it", fixture("sito.html"), "https://www.sito.it/")
+        self.get.page("https://www.ilpost.it", fixture("site.html"), "https://www.sito.it/")
         status, page = self.post("test", id="il-post")
         self.assertEqual(status, 200)
         shape = self.assert_safe(page, None)  # the feeds found are text, not links
@@ -1314,7 +1314,7 @@ class TryTest(PageCase):
                              (fetch.FetchError("bad_url"), "bad_url"),
                              (fetch.FetchError('"><script>' + SECRET), "network"),
                              (fetch.Response(304, self.feed_url, {}, b""), "http_304"),
-                             (fetch.Response(200, self.feed_url, {}, fixture("sito.html")),
+                             (fetch.Response(200, self.feed_url, {}, fixture("site.html")),
                               "not_a_feed"),
                              # what app would swallow without a word, were it to leave handle
                              (ConnectionResetError(SECRET), "network"),
@@ -1356,7 +1356,7 @@ class TrySourceTest(unittest.TestCase):
         get = FakeGet()
         get.answers[source["url"]] = answer
         before = copy.deepcopy(source)
-        result = fonti_page.try_source(source, get, self.CONFIG, NOW)
+        result = sources_page.try_source(source, get, self.CONFIG, NOW)
         self.assertEqual(source, before)
         self.assertEqual(get.calls, [(source["url"], UA, {})])
         self.assertEqual(sorted(result), ["error", "feeds", "kind", "titles"])
@@ -1383,7 +1383,7 @@ class TrySourceTest(unittest.TestCase):
 
     def test_site(self):
         result = self.run_with(self.SITE, fetch.Response(200, self.SITE["url"], {},
-                                                         fixture("sito.html")))
+                                                         fixture("site.html")))
         self.assertEqual(result["kind"], "site")
         self.assertIsNone(result["error"])
         self.assertEqual(result["feeds"], ["https://www.sito.it/feed/",
@@ -1408,7 +1408,7 @@ class TrySourceTest(unittest.TestCase):
 
     def test_a_page_where_a_feed_was_expected(self):
         result = self.run_with(self.FEED, fetch.Response(200, "https://www.sito.it/", {},
-                                                         fixture("sito.html")))
+                                                         fixture("site.html")))
         self.assertEqual(result, {"kind": "site", "error": "not_a_feed", "titles": [],
                                   "feeds": ["https://www.sito.it/feed/",
                                             "https://www.sito.it/atom.xml"]})
@@ -1430,7 +1430,7 @@ class TrySourceTest(unittest.TestCase):
             self.assertEqual((result["error"], result["titles"]), (code, []), answer)
         with mock.patch.object(feeds, "links", side_effect=RuntimeError(SECRET)):
             result = self.run_with(self.SITE, fetch.Response(200, self.SITE["url"], {},
-                                                             fixture("sito.html")))
+                                                             fixture("site.html")))
         self.assertEqual((result["error"], result["titles"]), ("parse_error", []))
 
 
@@ -1450,23 +1450,23 @@ class RenderTest(Quiet):
     def test_a_failed_source_is_said_as_text(self):
         data = good()
         for text in HOSTILE:
-            page = fonti_page.render(data, failed={"il-post": text, text: text,
+            page = sources_page.render(data, failed={"il-post": text, text: text,
                                                    "anthropic": "timeout"})
             shape = self.assert_safe(page, None)
             self.assertIn("(%s)" % text, shape.text)
         for odd in (None, "il-post", ["il-post"], 7):
-            self.assertNotIn("ultima edizione", fonti_page.render(data, failed=odd))
-        self.assertNotIn("ultima edizione", fonti_page.render(data))
+            self.assertNotIn("ultima edizione", sources_page.render(data, failed=odd))
+        self.assertNotIn("ultima edizione", sources_page.render(data))
 
     def test_last_failed_keeps_only_ids_with_codes(self):
-        self.assertEqual(fonti_page.last_failed(
+        self.assertEqual(sources_page.last_failed(
             {"at": 1, "sources": {"il-post": "http_403", "<b>": "timeout", "due": "No!",
                                   "tre": None, 4: "timeout", "cinque": "not_a_feed"}}),
             {"il-post": "http_403", "cinque": "not_a_feed"})
         many = {"fonte-%d" % n: "timeout" for n in range(2000)}
-        self.assertEqual(len(fonti_page.last_failed({"sources": many})), 500)
+        self.assertEqual(len(sources_page.last_failed({"sources": many})), 500)
         for odd in (None, "x", [], 7, {"sources": None}, {"sources": []}, {"at": 1}):
-            self.assertEqual(fonti_page.last_failed(odd), {})
+            self.assertEqual(sources_page.last_failed(odd), {})
 
     def test_hostile_text_everywhere(self):
         for text in HOSTILE:
@@ -1486,12 +1486,12 @@ class RenderTest(Quiet):
                      {"kind": text, "titles": [text], "feeds": [], "error": "http_" + text}]
             for form in forms:
                 for test in tests:
-                    page = fonti_page.render(data, message=text, test=test, form=form)
+                    page = sources_page.render(data, message=text, test=test, form=form)
                     shape = self.assert_safe(page, ["https://example.org/" + text])
                     self.assertIn(text, shape.text)
                     if html.escape(text) != text:
                         self.assertNotIn(text, page)
-        page = fonti_page.render(self.hostile_data("&lt;script&gt;"), message="&lt;script&gt;")
+        page = sources_page.render(self.hostile_data("&lt;script&gt;"), message="&lt;script&gt;")
         self.assertIn("&amp;lt;script&amp;gt;", page)  # escaped once, never taken as escaped
 
     def test_the_question_is_text(self):
@@ -1502,7 +1502,7 @@ class RenderTest(Quiet):
                                           ("source-delete", "s2", "la fonte"),
                                           ("theme-delete", text, "il tema"),
                                           ("theme-delete", "t2", "il tema")):
-                page = fonti_page.render(data, confirm={"action": action, "id": item_id})
+                page = sources_page.render(data, confirm={"action": action, "id": item_id})
                 shape = self.assert_safe(page, links, back=1)
                 self.assertIn("Rimuovere %s «%s»?" % (asks, text), shape.text)
                 self.assertEqual(shape.forms[0],
@@ -1514,11 +1514,11 @@ class RenderTest(Quiet):
                          {"action": "theme-delete", "id": "s2"}, {"action": text, "id": text},
                          {"action": "source-toggle", "id": "s2", "confirm": "yes"},
                          {"id": "s2"}, {text: text}, {}, None):
-                page = fonti_page.render(data, confirm=form)
-                self.assertEqual(page, fonti_page.render(data), form)
+                page = sources_page.render(data, confirm=form)
+                self.assertEqual(page, sources_page.render(data), form)
                 self.assertNotIn("Rimuovere", page)
                 self.assert_safe(page, links)
-        page = fonti_page.render(self.hostile_data("&lt;b&gt;"),
+        page = sources_page.render(self.hostile_data("&lt;b&gt;"),
                                  confirm={"action": "theme-delete", "id": "t2"})
         self.assertIn("Rimuovere il tema «&amp;lt;b&amp;gt;»?", page)  # escaped once
 
@@ -1530,29 +1530,29 @@ class RenderTest(Quiet):
                 "java\tscript:alert(1)", "\x01javascript:alert(1)"]
         for url in urls:
             data["sources"][0]["url"] = url
-            shape = self.assert_safe(fonti_page.render(data),
+            shape = self.assert_safe(sources_page.render(data),
                                      [s["url"] for s in data["sources"][1:]])
             self.assertIn(" ".join(url.split()), shape.text)
         for url in ("https://example.org/x", "http://example.org/x", "HTTPS://example.org/x"):
             data["sources"][0]["url"] = url
-            self.assert_safe(fonti_page.render(data), [s["url"] for s in data["sources"]])
+            self.assert_safe(sources_page.render(data), [s["url"] for s in data["sources"]])
 
     def test_what_a_test_shows_is_bounded(self):
         result = {"source": "il-post", "kind": "site", "error": None,
                   "titles": ["titolo %d " % i + "t" * 5000 for i in range(50)],
                   "feeds": ["https://example.org/feed/%d/" % i + "f" * 5000 for i in range(50)]}
-        shape = self.assert_safe(fonti_page.render(good(), test=result), None)
+        shape = self.assert_safe(sources_page.render(good(), test=result), None)
         self.assertIn("titolo 9 ", shape.text)
         self.assertNotIn("titolo 10 ", shape.text)
         self.assertIn("/feed/9/", shape.text)
         self.assertNotIn("/feed/10/", shape.text)
         self.assertNotIn("t" * 301, shape.text)
         self.assertNotIn("f" * 501, shape.text)
-        self.assertLess(len(fonti_page.render(good(), message="m" * 100000)),
-                        len(fonti_page.render(good())) + 2000)
+        self.assertLess(len(sources_page.render(good(), message="m" * 100000)),
+                        len(sources_page.render(good())) + 2000)
 
     def test_no_script_and_nothing_from_outside(self):
-        page = fonti_page.render(good(), message="Un messaggio", test={
+        page = sources_page.render(good(), message="Un messaggio", test={
             "source": "il-post", "kind": "site", "titles": ["Un titolo"], "feeds": [],
             "error": None}, confirm={"action": "theme-delete", "id": "ai"})
         shape = self.assert_safe(page, [s["url"] for s in good()["sources"]], back=1)
@@ -1572,7 +1572,7 @@ class RenderTest(Quiet):
         self.assertIn("Rimuovere il tema «AI»?", shape.text)
 
     def test_empty(self):
-        shape = self.assert_safe(fonti_page.render({"themes": [], "sources": []}))
+        shape = self.assert_safe(sources_page.render({"themes": [], "sources": []}))
         self.assertEqual([form["action"] for form in shape.forms], ["source-save", "theme-save"])
         self.assertEqual(shape.named("source-save")[0],
                          {"action": "source-save", "id": "", "name": "", "url": "",
@@ -1581,17 +1581,17 @@ class RenderTest(Quiet):
     def test_a_refused_form_is_put_back(self):
         refused = {"action": "source-save", "id": "", "name": "Un nome", "url": "http://x/",
                    "kind": "site", "lang": "nl", "theme": "ai", "own": "1"}
-        shape = Shape(fonti_page.render(good(), message="No", form=refused))
+        shape = Shape(sources_page.render(good(), message="No", form=refused))
         self.assertEqual(shape.named("source-save", ""), [refused])
         refused["id"] = "il-post"
-        shape = Shape(fonti_page.render(good(), message="No", form=refused))
+        shape = Shape(sources_page.render(good(), message="No", form=refused))
         self.assertEqual(shape.named("source-save", "il-post"), [refused])
         self.assertEqual(shape.named("source-save", "")[0]["name"], "")
         self.assertIn(("details", {"open": None}), shape.tags)
-        shape = Shape(fonti_page.render(good(), form={"action": "theme-save", "id": "",
+        shape = Shape(sources_page.render(good(), form={"action": "theme-save", "id": "",
                                                       "name": "Sport & motori"}))
         self.assertEqual(shape.named("theme-save", "")[0]["name"], "Sport & motori")
-        shape = Shape(fonti_page.render(good(), form={"action": "theme-save", "id": "ai",
+        shape = Shape(sources_page.render(good(), form={"action": "theme-save", "id": "ai",
                                                       "name": ""}))
         self.assertEqual(shape.named("theme-save", "ai")[0]["name"], "")
         self.assertEqual(shape.named("theme-save", "politica")[0]["name"], "Politica")
@@ -1605,25 +1605,25 @@ class ApplyTest(unittest.TestCase):
     def test_each_action(self):
         data = good()
         before = copy.deepcopy(data)
-        new, message = fonti_page.apply(data, new_source(theme="ai", own="1"))
+        new, message = sources_page.apply(data, new_source(theme="ai", own="1"))
         self.assertIsNone(message)
         self.assertEqual(new["sources"][3], {
             "id": "esempio", "name": "Esempio", "url": "https://www.esempio.it/feed",
             "kind": "feed", "lang": "it", "theme": "ai", "own": True, "on": True})
         self.assertEqual(new["sources"][:3], before["sources"])
-        new, message = fonti_page.apply(data, {"action": "source-toggle", "id": "anthropic"})
+        new, message = sources_page.apply(data, {"action": "source-toggle", "id": "anthropic"})
         self.assertEqual((new["sources"][2]["on"], message), (True, None))
-        new, message = fonti_page.apply(data, {"action": "source-delete", "id": "il-post"})
+        new, message = sources_page.apply(data, {"action": "source-delete", "id": "il-post"})
         self.assertEqual(([s["id"] for s in new["sources"]], message),
                          (["il-sole-24-ore", "anthropic"], None))
-        new, message = fonti_page.apply(data, {"action": "theme-save", "id": "", "name": "Sport"})
+        new, message = sources_page.apply(data, {"action": "theme-save", "id": "", "name": "Sport"})
         self.assertEqual((new["themes"][3], message), ({"id": "sport", "name": "Sport"}, None))
-        new, message = fonti_page.apply(data, {"action": "theme-delete", "id": "ai"})
+        new, message = sources_page.apply(data, {"action": "theme-delete", "id": "ai"})
         self.assertEqual((len(new["themes"]), new["sources"][2]["theme"], message),
                          (2, None, None))
-        new, message = fonti_page.apply(data, {"action": "theme-down", "id": "politica"})
+        new, message = sources_page.apply(data, {"action": "theme-down", "id": "politica"})
         self.assertEqual([t["id"] for t in new["themes"]], ["economia", "politica", "ai"])
-        new, message = fonti_page.apply(data, {"action": "theme-up", "id": "politica"})
+        new, message = sources_page.apply(data, {"action": "theme-up", "id": "politica"})
         self.assertEqual((new, message), (data, None))
         self.assertEqual(data, before)  # never changed in place
 
@@ -1632,7 +1632,7 @@ class ApplyTest(unittest.TestCase):
         for form in ({}, {"action": "nope"}, {"action": "source-delete", "id": "nope"},
                      new_source(url="ftp://x"), new_source(name=""),
                      {"action": "theme-save", "id": "", "name": "Politica"}):
-            new, message = fonti_page.apply(data, form)
+            new, message = sources_page.apply(data, form)
             self.assertEqual(new, good())
             self.assertIsInstance(message, str)
             self.assertTrue(message)
@@ -1661,7 +1661,7 @@ class ApplyTest(unittest.TestCase):
                             url="https://www.esempio.it/" + rng.choice(["a", "b"]),
                             theme=rng.choice(["", "ai", "politica"]))
             before, sent = copy.deepcopy(data), dict(form)
-            result = fonti_page.apply(data, form)
+            result = sources_page.apply(data, form)
             self.assertIsInstance(result, tuple)
             new, message = result
             self.assertEqual(data, before)
@@ -1686,7 +1686,7 @@ class DamagedTest(PageCase):
             f.write(content)
 
     def test_a_damaged_file_is_never_overwritten(self):
-        self.get.page("https://www.ilpost.it", fixture("sito.html"))
+        self.get.page("https://www.ilpost.it", fixture("site.html"))
         valid = json.dumps(good()).encode()
         for content, says in ((b'{"themes": [', "JSON"), (b"", "JSON"),
                               (b"\xff\xfe" + SECRET.encode(), "JSON"),

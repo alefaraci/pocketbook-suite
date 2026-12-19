@@ -344,7 +344,7 @@ return function(name)
     -- Editions, the child's download, the screen's taps -------------------------------------------
     local DIR = ROOT .. "/pockobook-news"
     local example = (function()
-        local file = assert(io.open("server/tests/news_fixtures/edizione-esempio.json", "rb"))
+        local file = assert(io.open("server/tests/news_fixtures/example-edition.json", "rb"))
         local data = file:read("*a")
         file:close()
         return data
