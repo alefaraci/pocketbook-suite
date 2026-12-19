@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PocKoBook: the selection popup's Wikipedia button (selectionlite.lua). A globe, our own
+     drawing (not Wikipedia's W, a Wikimedia trademark), its line 3 px as the theme's icons',
+     in the theme's toolbar icon size: 110 px at the theme's icon density. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110">
+  <g fill="none" stroke="#000" stroke-width="3">
+    <circle cx="55" cy="55" r="36"/>
+    <ellipse cx="55" cy="55" rx="15" ry="36"/>
+    <path d="M 19 55 H 91 M 24 37 H 86 M 24 73 H 86 M 55 19 V 91"/>
+  </g>
+</svg>

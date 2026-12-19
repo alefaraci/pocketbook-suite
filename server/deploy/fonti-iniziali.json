@@ -1,0 +1,448 @@
+{
+  "themes": [
+    {
+      "id": "politica",
+      "name": "Politica"
+    },
+    {
+      "id": "estero",
+      "name": "Estero"
+    },
+    {
+      "id": "cronaca",
+      "name": "Cronaca"
+    },
+    {
+      "id": "economia",
+      "name": "Economia"
+    },
+    {
+      "id": "tecnologia",
+      "name": "Tecnologia"
+    },
+    {
+      "id": "ai",
+      "name": "AI"
+    },
+    {
+      "id": "scienza",
+      "name": "Scienza"
+    },
+    {
+      "id": "spazio",
+      "name": "Spazio"
+    },
+    {
+      "id": "auto-elettriche",
+      "name": "Auto elettriche"
+    },
+    {
+      "id": "cultura",
+      "name": "Cultura"
+    },
+    {
+      "id": "libri",
+      "name": "Libri"
+    },
+    {
+      "id": "formula-1",
+      "name": "Formula 1"
+    },
+    {
+      "id": "eventi-ad-amsterdam",
+      "name": "Eventi ad Amsterdam"
+    }
+  ],
+  "sources": [
+    {
+      "id": "il-post",
+      "name": "Il Post",
+      "url": "https://ilpost.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": null,
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "open",
+      "name": "Open",
+      "url": "https://open.online",
+      "kind": "site",
+      "lang": "it",
+      "theme": null,
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "il-sole-24-ore",
+      "name": "Il Sole 24 Ore",
+      "url": "https://ilsole24ore.com",
+      "kind": "site",
+      "lang": "it",
+      "theme": "economia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "sky-tg24",
+      "name": "Sky TG24",
+      "url": "https://tg24.sky.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": null,
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "youtrend",
+      "name": "Youtrend",
+      "url": "https://www.youtrend.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": "politica",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "ispi",
+      "name": "ISPI",
+      "url": "https://www.ispionline.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": "estero",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "wall-street-italia",
+      "name": "Wall Street Italia",
+      "url": "https://www.wallstreetitalia.com",
+      "kind": "site",
+      "lang": "it",
+      "theme": "economia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "galileo",
+      "name": "Galileo",
+      "url": "https://www.galileonet.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": "scienza",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "astrospace",
+      "name": "Astrospace",
+      "url": "https://www.astrospace.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": "spazio",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "reuters",
+      "name": "Reuters",
+      "url": "https://www.reuters.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": null,
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "bbc",
+      "name": "BBC",
+      "url": "https://www.bbc.com/news",
+      "kind": "site",
+      "lang": "en",
+      "theme": null,
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "the-new-york-times",
+      "name": "The New York Times",
+      "url": "https://www.nytimes.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": null,
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "the-economist",
+      "name": "The Economist",
+      "url": "https://www.economist.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": null,
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "bloomberg-europe",
+      "name": "Bloomberg Europe",
+      "url": "https://www.bloomberg.com/europe",
+      "kind": "site",
+      "lang": "en",
+      "theme": "economia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "forbes",
+      "name": "Forbes",
+      "url": "https://www.forbes.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "economia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "business-insider",
+      "name": "Business Insider",
+      "url": "https://www.businessinsider.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "economia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "the-world-economic-forum",
+      "name": "The World Economic Forum",
+      "url": "https://www.weforum.org",
+      "kind": "site",
+      "lang": "en",
+      "theme": "economia",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "big-think",
+      "name": "Big Think",
+      "url": "https://bigthink.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "scienza",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "mit-technology-review",
+      "name": "MIT Technology Review",
+      "url": "https://www.technologyreview.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "tecnologia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "techcrunch",
+      "name": "TechCrunch",
+      "url": "https://techcrunch.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "tecnologia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "macrumors",
+      "name": "MacRumors",
+      "url": "https://macrumors.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "tecnologia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "appleinsider",
+      "name": "AppleInsider",
+      "url": "https://appleinsider.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "tecnologia",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "apple-newsroom",
+      "name": "Apple Newsroom",
+      "url": "https://apple.com/newsroom",
+      "kind": "site",
+      "lang": "en",
+      "theme": "tecnologia",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "apple-newsroom-italia",
+      "name": "Apple Newsroom Italia",
+      "url": "https://apple.com/it/newsroom",
+      "kind": "site",
+      "lang": "it",
+      "theme": "tecnologia",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "url": "https://anthropic.com/news",
+      "kind": "site",
+      "lang": "en",
+      "theme": "ai",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "url": "https://claude.com/it/resources/articles",
+      "kind": "site",
+      "lang": "it",
+      "theme": "ai",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "url": "https://openai.com/it-IT/news",
+      "kind": "site",
+      "lang": "it",
+      "theme": "ai",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "esa",
+      "name": "ESA",
+      "url": "https://www.esa.int",
+      "kind": "site",
+      "lang": "en",
+      "theme": "spazio",
+      "own": true,
+      "on": false
+    },
+    {
+      "id": "nos",
+      "name": "NOS",
+      "url": "https://nos.nl",
+      "kind": "site",
+      "lang": "nl",
+      "theme": "estero",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "nl-times",
+      "name": "NL Times",
+      "url": "https://nltimes.nl",
+      "kind": "site",
+      "lang": "en",
+      "theme": "estero",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "dutchnews-nl",
+      "name": "DutchNews.nl",
+      "url": "https://www.dutchnews.nl",
+      "kind": "site",
+      "lang": "en",
+      "theme": "estero",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "het-parool",
+      "name": "Het Parool",
+      "url": "https://www.parool.nl",
+      "kind": "site",
+      "lang": "nl",
+      "theme": "cronaca",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "at5",
+      "name": "AT5",
+      "url": "https://www.at5.nl",
+      "kind": "site",
+      "lang": "nl",
+      "theme": "cronaca",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "i-amsterdam",
+      "name": "I amsterdam",
+      "url": "https://www.iamsterdam.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "eventi-ad-amsterdam",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "formula1-com",
+      "name": "Formula1.com",
+      "url": "https://www.formula1.com",
+      "kind": "site",
+      "lang": "en",
+      "theme": "formula-1",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "formulapassion",
+      "name": "FormulaPassion",
+      "url": "https://www.formulapassion.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": "formula-1",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "vaielettrico",
+      "name": "Vaielettrico",
+      "url": "https://www.vaielettrico.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": "auto-elettriche",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "electrek",
+      "name": "Electrek",
+      "url": "https://electrek.co",
+      "kind": "site",
+      "lang": "en",
+      "theme": "auto-elettriche",
+      "own": false,
+      "on": false
+    },
+    {
+      "id": "il-libraio",
+      "name": "Il Libraio",
+      "url": "https://www.illibraio.it",
+      "kind": "site",
+      "lang": "it",
+      "theme": "libri",
+      "own": false,
+      "on": false
+    }
+  ]
+}

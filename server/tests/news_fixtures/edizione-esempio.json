@@ -1,0 +1,299 @@
+{
+  "v": 1,
+  "id": "2026-12-15-0630",
+  "made": 1797312600,
+  "kind": "morning",
+  "themes": [
+    {
+      "id": "politica",
+      "name": "Politica"
+    },
+    {
+      "id": "estero",
+      "name": "Estero"
+    },
+    {
+      "id": "economia",
+      "name": "Economia"
+    },
+    {
+      "id": "scienza",
+      "name": "Scienza"
+    }
+  ],
+  "articles": [
+    {
+      "id": "6ede8938e054",
+      "theme": "politica",
+      "title": "La Camera approva la legge di bilancio, ora tocca al Senato",
+      "summary": "Il testo è passato con 201 voti favorevoli e 112 contrari. Il Senato dovrà approvarlo senza modifiche entro la fine del mese.",
+      "paragraphs": [
+        "La Camera dei deputati ha approvato nella notte la legge di bilancio per il 2027, con 201 voti favorevoli, 112 contrari e 4 astenuti. Il voto è arrivato dopo tre giorni di discussione in aula e due voti di fiducia chiesti dal governo.",
+        "Il testo passa ora al Senato, che dovrà approvarlo senza modifiche entro il 31 dicembre per evitare l'esercizio provvisorio. La manovra vale complessivamente circa 28 miliardi di euro.",
+        "Tra le misure principali ci sono la conferma del taglio del cuneo fiscale per i redditi più bassi, un fondo per la sanità aumentato di 2 miliardi e nuove regole per le pensioni anticipate."
+      ],
+      "time": 1797300000,
+      "new": true,
+      "written": true,
+      "photo": {
+        "file": "6ede8938e054.jpg",
+        "w": 1200,
+        "h": 675,
+        "caption": null,
+        "credit": "Il Post"
+      },
+      "sources": [
+        {
+          "outlet": "Il Post",
+          "title": "Approvata alla Camera la legge di bilancio"
+        },
+        {
+          "outlet": "ANSA",
+          "title": "Manovra, via libera della Camera con 201 sì"
+        }
+      ]
+    },
+    {
+      "id": "816520ca3fdc",
+      "theme": "politica",
+      "title": "Nuove regole per le fusioni tra piccoli comuni",
+      "summary": "Una proposta di legge prevede incentivi per i comuni sotto i mille abitanti che decidono di unirsi.",
+      "paragraphs": [
+        "Una proposta di legge presentata in commissione prevede incentivi economici per i comuni con meno di mille abitanti che decidono di unirsi a un comune vicino."
+      ],
+      "time": 1797290000,
+      "new": true,
+      "written": true,
+      "sources": [
+        {
+          "outlet": "Il Post",
+          "title": "Nuove regole per i piccoli comuni"
+        }
+      ]
+    },
+    {
+      "id": "1a22ffeee0ad",
+      "theme": "estero",
+      "title": "Il vertice sul clima si chiude con un accordo sul fondo per l'adattamento",
+      "summary": "I paesi partecipanti hanno concordato un fondo da 40 miliardi di dollari l'anno per i paesi più esposti.",
+      "paragraphs": [
+        "Il vertice delle Nazioni Unite sul clima si è chiuso ieri sera con un accordo sul fondo per l'adattamento: i paesi più ricchi si impegnano a versare 40 miliardi di dollari l'anno, a partire dal 2028, ai paesi più esposti agli effetti del riscaldamento globale.",
+        "Non c'è invece un accordo sull'abbandono dei combustibili fossili, che diversi paesi europei chiedevano di inserire nel testo finale. Le delegazioni torneranno a discuterne nella prossima sessione, prevista a giugno."
+      ],
+      "time": 1797305000,
+      "new": true,
+      "written": true,
+      "photo": {
+        "file": "1a22ffeee0ad.jpg",
+        "w": 1200,
+        "h": 675,
+        "caption": null,
+        "credit": "Reuters"
+      },
+      "sources": [
+        {
+          "outlet": "Reuters",
+          "title": "Climate summit ends with agreement on adaptation fund"
+        },
+        {
+          "outlet": "Corriere della Sera",
+          "title": "Clima, accordo al vertice sul fondo per l'adattamento"
+        }
+      ]
+    },
+    {
+      "id": "1e5d599360dc",
+      "theme": "estero",
+      "title": "In Cile si vota per il ballottaggio delle presidenziali",
+      "summary": "Gli elettori scelgono tra i due candidati arrivati in testa al primo turno; i risultati sono attesi in serata.",
+      "paragraphs": [
+        "In Cile si vota oggi per il ballottaggio delle elezioni presidenziali. I seggi resteranno aperti fino alle 18 ora locale e i primi risultati sono attesi in serata.",
+        "Al primo turno nessuno dei candidati aveva superato il 50 per cento dei voti."
+      ],
+      "time": 1797200000,
+      "new": true,
+      "written": true,
+      "sources": [
+        {
+          "outlet": "Reuters",
+          "title": "Chile holds runoff vote"
+        }
+      ]
+    },
+    {
+      "id": "491adf45b625",
+      "theme": "economia",
+      "title": "Un biglietto unico per i treni regionali dal prossimo autunno",
+      "summary": "Varrà in tutte le regioni e su tutte le compagnie; il prezzo dipenderà solo dalla distanza.",
+      "paragraphs": [
+        "Dal prossimo autunno per i treni regionali ci sarà un biglietto unico, valido in tutte le regioni e su tutte le compagnie. Il prezzo dipenderà solo dalla distanza.",
+        "Le associazioni dei pendolari parlano di «un primo passo», ma chiedono che valga anche per gli abbonamenti."
+      ],
+      "time": 1797302000,
+      "new": true,
+      "written": true,
+      "photo": {
+        "file": "491adf45b625.jpg",
+        "w": 1200,
+        "h": 800,
+        "caption": null,
+        "credit": "Il Post"
+      },
+      "sources": [
+        {
+          "outlet": "Il Post",
+          "title": "Il biglietto unico per i treni regionali"
+        }
+      ]
+    },
+    {
+      "id": "75a5b069646b",
+      "theme": "economia",
+      "title": "L'inflazione di novembre scende all'1,4 per cento",
+      "summary": "Secondo la stima preliminare dell'Istat i prezzi sono saliti meno che a ottobre, soprattutto per il calo dell'energia.",
+      "paragraphs": [
+        "Secondo la stima preliminare dell'Istat, a novembre i prezzi al consumo sono aumentati dell'1,4 per cento rispetto a un anno prima, contro l'1,7 per cento di ottobre.",
+        "Il rallentamento si deve soprattutto ai prezzi dell'energia, scesi del 3,2 per cento su base annua, mentre gli alimentari sono aumentati del 2,1 per cento."
+      ],
+      "time": 1797295000,
+      "new": true,
+      "written": false,
+      "photo": {
+        "file": "75a5b069646b.jpg",
+        "w": 1200,
+        "h": 675,
+        "caption": null,
+        "credit": "ANSA"
+      },
+      "sources": [
+        {
+          "outlet": "ANSA",
+          "title": "Istat, a novembre inflazione all'1,4 per cento"
+        }
+      ]
+    },
+    {
+      "id": "78f9026f5ea0",
+      "theme": "scienza",
+      "title": "Trovata in Sardegna una nuova specie di orchidea",
+      "summary": "Cresce in due sole valli: i ricercatori ne hanno contate meno di trecento piante.",
+      "paragraphs": [
+        "Un gruppo di ricercatori ha descritto una nuova specie di orchidea, trovata in due valli della Sardegna. Le piante contate finora sono meno di trecento.",
+        "Fiorisce per una decina di giorni all'anno: è uno dei motivi per cui nessuno l'aveva notata prima."
+      ],
+      "time": 1797285000,
+      "new": true,
+      "written": true,
+      "photo": {
+        "file": "78f9026f5ea0.jpg",
+        "w": 1200,
+        "h": 675,
+        "caption": null,
+        "credit": "Nature"
+      },
+      "sources": [
+        {
+          "outlet": "Nature",
+          "title": "A new orchid species from Sardinia"
+        }
+      ]
+    },
+    {
+      "id": "e9638f487213",
+      "theme": "scienza",
+      "title": "I ghiacciai alpini hanno perso un decimo del volume in due anni",
+      "summary": "Uno studio basato su misure satellitari stima la perdita tra il 2024 e il 2026.",
+      "paragraphs": [
+        "Uno studio pubblicato questa settimana stima che i ghiacciai delle Alpi abbiano perso circa il 10 per cento del loro volume tra il 2024 e il 2026, secondo misure fatte con i satelliti.",
+        "Gli autori indicano come cause principali le estati molto calde e la scarsità di neve negli inverni dello stesso periodo."
+      ],
+      "time": 1797280000,
+      "new": false,
+      "written": true,
+      "photo": {
+        "file": "e9638f487213.jpg",
+        "w": 1200,
+        "h": 800,
+        "caption": null,
+        "credit": "Nature"
+      },
+      "sources": [
+        {
+          "outlet": "Nature",
+          "title": "Alpine glaciers lost a tenth of their volume in two years"
+        }
+      ]
+    },
+    {
+      "id": "93757b608936",
+      "theme": "scienza",
+      "title": "Lanciato il satellite europeo per lo studio degli oceani",
+      "summary": "Il satellite misurerà la temperatura e l'altezza della superficie del mare per almeno sette anni.",
+      "paragraphs": [
+        "Il nuovo satellite dell'Agenzia spaziale europea per lo studio degli oceani è stato lanciato ieri dalla Guyana francese. Misurerà la temperatura e l'altezza della superficie del mare per almeno sette anni."
+      ],
+      "time": 1797270000,
+      "new": true,
+      "written": true,
+      "photo": {
+        "file": "93757b608936.jpg",
+        "w": 1200,
+        "h": 675,
+        "caption": null,
+        "credit": "ESA"
+      },
+      "sources": [
+        {
+          "outlet": "ESA",
+          "title": "Lanciato il nuovo satellite per l'osservazione degli oceani"
+        }
+      ]
+    }
+  ],
+  "front": {
+    "lead": "1a22ffeee0ad",
+    "secondary": [
+      "6ede8938e054",
+      "75a5b069646b",
+      "78f9026f5ea0",
+      "1e5d599360dc",
+      "491adf45b625",
+      "93757b608936"
+    ],
+    "briefs": [
+      "816520ca3fdc",
+      "e9638f487213"
+    ]
+  },
+  "pages": [
+    {
+      "theme": "politica",
+      "articles": [
+        "6ede8938e054",
+        "816520ca3fdc"
+      ]
+    },
+    {
+      "theme": "estero",
+      "articles": [
+        "1a22ffeee0ad",
+        "1e5d599360dc"
+      ]
+    },
+    {
+      "theme": "economia",
+      "articles": [
+        "491adf45b625",
+        "75a5b069646b"
+      ]
+    },
+    {
+      "theme": "scienza",
+      "articles": [
+        "78f9026f5ea0",
+        "e9638f487213",
+        "93757b608936"
+      ]
+    }
+  ]
+}

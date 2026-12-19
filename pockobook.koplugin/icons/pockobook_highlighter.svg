@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PocKoBook: the selection popup's Highlight button. A marker pen over the line it draws.
+     Drawn for the theme's toolbar icons: 110 px at the theme's icon density
+     (Theme.ICON_DP_SCALE), strokes about 3.6 px with round ends. The pen is a 24 x 46
+     barrel, a collar and a chisel tip turned 45 degrees, its points worked out here rather
+     than left to a transform. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110">
+  <g fill="none" stroke="#000" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
+    <!-- The barrel, its collar and the chisel tip -->
+    <polygon points="77.8,9.2 94.8,26.2 62.2,58.7 45.3,41.8"/>
+    <polyline points="46.7,43.2 39.6,55.9 48.1,64.4 60.8,57.3"/>
+    <polygon points="39.6,55.9 48.1,64.4 42.4,70 28.3,67.2" fill="#000"/>
+    <!-- The line it leaves -->
+    <line x1="16" y1="88" x2="72" y2="88" stroke-width="7"/>
+  </g>
+</svg>

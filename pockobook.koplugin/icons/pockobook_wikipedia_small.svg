@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PocKoBook: the dictionary window's Wikipedia button (dictlite.lua), in place of its
+     pencil. The globe of pockobook_wikipedia.svg seen closer: KOReader draws this icon at 32
+     of its own units, where the popup's has the theme's wide margins. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="86" height="86" viewBox="12 12 86 86">
+  <g fill="none" stroke="#000" stroke-width="3">
+    <circle cx="55" cy="55" r="36"/>
+    <ellipse cx="55" cy="55" rx="15" ry="36"/>
+    <path d="M 19 55 H 91 M 24 37 H 86 M 24 73 H 86 M 55 19 V 91"/>
+  </g>
+</svg>

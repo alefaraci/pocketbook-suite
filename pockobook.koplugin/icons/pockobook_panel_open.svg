@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The status bar's handle for opening the system panel. Fitted to the firmware's own on a
+     capture of the home screen (2026-12-10), in pixels at the theme's icon density
+     (Theme.ICON_DP_SCALE): 77x15 of ink, a stroke of 4.1 px with round ends. The box is
+     the one the status bar centres (80x18); the drawing is half a pixel left of its middle
+     and a little under it, as the firmware's is in its bar. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="18" viewBox="0 0 80 18">
+  <polyline points="3,4.1 39.5,15.1 76,4.1" fill="none" stroke="#000" stroke-width="4.1"
+            stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

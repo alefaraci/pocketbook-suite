@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Strano</title>
+    <link>https://www.strano.it/</link>
+    <description>Un feed fatto male</description>
+    <item>
+      <title>Una notizia senza data</title>
+      <link>/2026/12/15/notizia-senza-data</link>
+      <description>Il feed non dice quando è uscita.</description>
+    </item>
+    <item>
+      <title><![CDATA[<b>Borse</b> &amp; mercati in rialzo]]></title>
+      <link>https://www.strano.it/2026/12/15/borse-in-rialzo#commenti</link>
+      <description><![CDATA[Milano <i>chiude</i> a +1,2%<script>alert(1)</script>]]></description>
+      <pubDate>Tue, 15 Dec 2026 11:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Una notizia di sette giorni fa</title>
+      <link>https://www.strano.it/2026/12/08/notizia-vecchia</link>
+      <description>Troppo vecchia per l'edizione.</description>
+      <pubDate>Tue, 08 Dec 2026 11:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Lo stesso articolo due volte</title>
+      <link>https://www.strano.it/2026/12/15/doppione</link>
+      <description>La prima copia.</description>
+      <pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Lo stesso articolo due volte</title>
+      <link>https://www.strano.it/2026/12/15/doppione</link>
+      <description>La seconda copia.</description>
+      <pubDate>Tue, 15 Dec 2026 10:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Un collegamento che non porta da nessuna parte</title>
+      <link>javascript:alert(document.cookie)</link>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Un collegamento a un file del server</title>
+      <link>file:///etc/passwd</link>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Una notizia senza collegamento</title>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <description>Una voce senza titolo.</description>
+      <link>https://www.strano.it/2026/12/15/senza-titolo</link>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Una notizia dal futuro</title>
+      <link>https://www.strano.it/2026/12/31/notizia-dal-futuro</link>
+      <pubDate>Thu, 31 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Una data che non è una data</title>
+      <link>https://www.strano.it/2026/12/15/data-sbagliata</link>
+      <pubDate>ieri sera, più o meno</pubDate>
+    </item>
+  </channel>
+</rss>

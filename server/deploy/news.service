@@ -1,0 +1,37 @@
+# PocKoBook News server. Installed by server/deploy/posa-news.sh as
+# /etc/systemd/system/news.service. Settings: /etc/news/config.json (root:news 0640);
+# Claude Code's token: /etc/news/claude.env (root 0600, CLAUDE_CODE_OAUTH_TOKEN=...).
+#
+# The user is Debian's own `news` account, as the system comes with it: its home in
+# /etc/passwd is not used (Claude Code's home is /var/lib/news/home, from config.json).
+# No TZ here: the times of the editions are the CT's local time, from /etc/localtime.
+# Restart=on-failure: a job older than three hours ends the process with an error
+# (jobs.MAX_JOB_SECONDS); after the restart the interrupted attempt counts as a failed one.
+# KillMode is systemd's default (control-group): Claude Code's processes end with the service.
+# TimeoutStopSec: a stop does not interrupt an edition being made, it waits for it; after 45
+# seconds whatever is left is killed, and a scheduled edition is tried once more at the start.
+[Unit]
+Description=PocKoBook News server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=news
+Group=news
+WorkingDirectory=/opt/news
+ExecStart=/opt/news/venv/bin/python -m news --config /etc/news/config.json
+EnvironmentFile=/etc/news/claude.env
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=45
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/news
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

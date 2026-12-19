@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The settings breadcrumb's first crumb, back to the top: three dots, 7 across and
+     20 apart in pixels at the theme's icon density, as measured from the firmware's settings. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="8" viewBox="0 0 48 8">
+  <circle cx="3.5" cy="4" r="3.5" fill="#000"/>
+  <circle cx="24" cy="4" r="3.5" fill="#000"/>
+  <circle cx="44.5" cy="4" r="3.5" fill="#000"/>
+</svg>

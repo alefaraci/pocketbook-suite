@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Spazio</title>
+  <id>tag:spazio.example,2026:feed</id>
+  <updated>2026-12-15T07:00:00Z</updated>
+  <entry>
+    <title type="html">Lancio riuscito per &lt;em&gt;Ariane 6&lt;/em&gt;</title>
+    <link rel="alternate" href="/notizie/lancio-riuscito-ariane-6"/>
+    <id>tag:spazio.example,2026:1</id>
+    <published>2026-12-15T07:00:00Z</published>
+    <updated>2026-12-15T09:00:00Z</updated>
+    <summary type="html">&lt;p&gt;Il razzo europeo ha portato in orbita &lt;b&gt;due satelliti&lt;/b&gt;.&lt;/p&gt;</summary>
+  </entry>
+  <entry>
+    <title>Una nuova cometa visibile a occhio nudo</title>
+    <link rel="alternate" href="https://www.spazio.it/notizie/nuova-cometa-visibile"/>
+    <id>tag:spazio.example,2026:2</id>
+    <updated>2026-12-15T05:00:00+01:00</updated>
+    <summary type="text">Si vedrà a sud-ovest dopo il tramonto.</summary>
+  </entry>
+</feed>

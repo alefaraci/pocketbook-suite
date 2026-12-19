@@ -1,0 +1,28 @@
+# PocKoBook Magic Lens server ("Replay" until 2026-12-14). Installed by
+# server/deploy/posa.sh as /etc/systemd/system/magic-lens.service. Settings:
+# /etc/magic-lens/config.json (root:magic-lens 0640); Claude Code's token:
+# /etc/magic-lens/claude.env (root 0600, CLAUDE_CODE_OAUTH_TOKEN=...).
+[Unit]
+Description=PocKoBook Magic Lens server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=magic-lens
+Group=magic-lens
+WorkingDirectory=/opt/magic-lens
+ExecStart=/usr/bin/python3 -m magic_lens --config /etc/magic-lens/config.json
+EnvironmentFile=/etc/magic-lens/claude.env
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/magic-lens
+PrivateTmp=yes
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+
+[Install]
+WantedBy=multi-user.target

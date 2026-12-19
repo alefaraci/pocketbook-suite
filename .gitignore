@@ -1,0 +1,21 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+server/.venv/
+
+# Real settings, keys and tokens: never in the repository (examples/ has fake ones)
+pockobook-replay.lua
+pockobook-news.lua
+pockobook-digest.lua
+pockobook-deepl-key.*
+!examples/pockobook-replay.lua
+!examples/pockobook-news.lua
+config.json
+news-config.json
+tailscaled.state
+*.log

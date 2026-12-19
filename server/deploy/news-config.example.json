@@ -1,0 +1,33 @@
+{
+  "token": "CHANGE-ME",
+  "add_token": "CHANGE-ME-NOT-THE-SAME",
+  "data_dir": "/var/lib/news",
+  "prompts_dir": "/opt/news/prompts",
+  "listen": "0.0.0.0",
+  "port": 8791,
+  "language": "Italian",
+  "window_hours": 24,
+  "max_per_source": 30,
+  "max_items": 800,
+  "max_stories": 30,
+  "max_per_theme": 6,
+  "theme_articles": 15,
+  "max_briefs": 12,
+  "writers": 3,
+  "min_text": 600,
+  "article_max_chars": 4500,
+  "photo_width": 1200,
+  "keep_editions": 2,
+  "rewrite_percent": 35,
+  "cache_days": 3,
+  "schedule": ["06:30", "17:30"],
+  "retry_minutes": 30,
+  "user_agent": "Mozilla/5.0 (compatible; NewsReader/1.0)",
+  "claude": {
+    "command": "/var/lib/news/home/.local/bin/claude",
+    "home": "/var/lib/news/home",
+    "model": "haiku",
+    "effort": "medium",
+    "timeout": 600
+  }
+}

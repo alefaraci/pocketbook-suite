@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PocKoBook: the index, in the header of the app News (newsscreen.lua): a list, three short
+     marks with a line beside each. Our own drawing. In the theme's toolbar icon size, 110 px
+     at the theme's icon density (Theme.ICON_DP_SCALE), strokes about 3.5 px as the theme's. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110">
+  <g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 25 36 H 31 M 25 55 H 31 M 25 74 H 31"/>
+    <path d="M 41 36 H 85 M 41 55 H 85 M 41 74 H 85"/>
+  </g>
+</svg>

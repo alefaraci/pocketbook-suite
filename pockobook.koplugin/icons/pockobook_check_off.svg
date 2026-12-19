@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PocKoBook: a note's circle while notes are being selected in the app Quotes
+     (quotesscreen.lua), empty: the note isn't selected; after the PocketBook's own Notes app (a
+     screenshot of it, 2026-12-10). Small, to stand where the row's arrow is: 60 px at the
+     theme's icon density, strokes about 3 px. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60">
+  <g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="30" cy="30" r="26"/>
+  </g>
+</svg>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Esempio</title>
+    <link>https://www.esempio.it/</link>
+    <description>Le notizie di Esempio</description>
+    <item>
+      <title>Sciopero dei treni venerdì</title>
+      <link>https://www.esempio.it/cronaca/sciopero-dei-treni-venerdi</link>
+      <description>Ventiquattro ore di fermo, con le fasce garantite.</description>
+      <pubDate>Mon, 14 Dec 2026 18:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>La Bce lascia i tassi fermi</title>
+      <link>https://www.esempio.it/economia/bce-tassi-fermi?utm_source=rss&amp;utm_medium=feed</link>
+      <description><![CDATA[<p>La banca centrale ha deciso <a href="https://www.esempio.it/bce">oggi</a> di non toccare i tassi.</p>]]></description>
+      <pubDate>Tue, 15 Dec 2026 10:30:00 +0100</pubDate>
+    </item>
+    <item>
+      <title>Un nuovo telescopio in Cile</title>
+      <link>https://www.esempio.it/scienza/nuovo-telescopio-in-cile</link>
+      <description><![CDATA[<p>Il telescopio più grande del mondo vede la prima luce sulle Ande. Gli astronomi
+      lo aspettavano da quindici anni: lo specchio principale misura trentanove metri e raccoglie
+      più luce di tutti gli altri telescopi messi insieme. Le prime immagini mostrano una galassia
+      a spirale con una nitidezza mai vista da terra, e nei prossimi mesi lo strumento cercherà
+      pianeti simili alla Terra attorno alle stelle vicine, studiandone l'atmosfera.</p>]]></description>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>

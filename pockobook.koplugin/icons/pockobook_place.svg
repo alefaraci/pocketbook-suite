@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PocKoBook: a place of the X-Ray, in the rows of the Magic Lens screen (replay.lua): a
+     map's pin, our own drawing. The theme has one only among its small icons (74 px), and
+     drawn larger its line was thicker than the other rows' icons' (the user, 2026-12-14). In
+     the theme's toolbar icon size, 110 px at the theme's icon density
+     (Theme.ICON_DP_SCALE), its line 3 px as that of the theme's "profile". -->
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110">
+  <g fill="none" stroke="#000" stroke-width="3" stroke-linejoin="round">
+    <path d="M 55 90 C 41 76 27 61 27 44 A 28 28 0 1 1 83 44 C 83 61 69 76 55 90 Z"/>
+    <circle cx="55" cy="44" r="9.5"/>
+  </g>
+</svg>

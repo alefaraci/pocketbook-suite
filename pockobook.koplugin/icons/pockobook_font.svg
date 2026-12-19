@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PocKoBook: the font tab of KOReader's bottom menu (fonttab.lua). A capital A with a
+     small a beside it, our own drawing. KOReader draws its icons on white. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 56 56">
+  <g fill="none" stroke="#000" stroke-width="3.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 6 46 L 20 10 L 34 46 M 11 33 H 29"/>
+    <circle cx="42" cy="38" r="7"/>
+    <path d="M 49 30 V 46"/>
+  </g>
+</svg>

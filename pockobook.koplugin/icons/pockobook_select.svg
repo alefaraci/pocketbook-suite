@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PocKoBook: "Select multiple" in a note's menu of the app Quotes (quotesscreen.lua), the
+     ticked circle of the PocketBook's own Notes app's menu (a screenshot of it, 2026-12-09).
+     In the theme's toolbar icon size, 110 px at the theme's icon density, strokes about
+     3.5 px as the theme's. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="110" viewBox="0 0 110 110">
+  <g fill="none" stroke="#000" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="55" cy="55" r="30"/>
+    <polyline points="41,56 51,66 70,44"/>
+  </g>
+</svg>

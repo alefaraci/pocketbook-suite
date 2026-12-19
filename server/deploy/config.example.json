@@ -1,0 +1,28 @@
+{
+  "token": "CHANGE-ME",
+  "engine": "claude",
+  "data_dir": "/var/lib/magic-lens",
+  "prompts_dir": "/opt/magic-lens/prompts",
+  "listen": "0.0.0.0",
+  "port": 8790,
+  "max_body": 4194304,
+  "max_queue": 3,
+  "claude": {
+    "command": "/var/lib/magic-lens/home/.local/bin/claude",
+    "model": "CHANGE-ME-or-null",
+    "timeout": 600,
+    "home": "/var/lib/magic-lens/home"
+  },
+  "anthropic": {
+    "key": "CHANGE-ME",
+    "endpoint": "https://api.anthropic.com/v1",
+    "model": "CHANGE-ME",
+    "timeout": 180
+  },
+  "openai": {
+    "key": "CHANGE-ME",
+    "endpoint": "https://api.openai.com/v1",
+    "model": "CHANGE-ME",
+    "timeout": 180
+  }
+}
