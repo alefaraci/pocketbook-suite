@@ -48,7 +48,7 @@ Close KOReader before you copy, then power the reader off and on (a real shutdow
 
 ### PocketBook integration
 
-| ![home](./assets/home.png) | ![reader menu](./assets/reader-menu.jpg) |
+| ![home](./assets/home.png) | ![reader menu](./assets/reader-menu.png) |
 |:---:|:---:|
 
 - **Home screen** — the book open in KOReader shows as the last one opened, with its progress. The place in an EPUB goes both ways between KOReader and the PocketBook's own reader, to the paragraph. Favourites and the *read* mark are kept the same in both. The apps sit in the dock.
@@ -181,9 +181,9 @@ KOReader's dictionary window, drawn as the firmware's: the dictionary's name in 
 
 From the reader menu's *Dictionary* button: KOReader's vocabulary builder and lookup history on one screen. The filter at the top right chooses between the words from the **open book**, from **all books**, and the **history** of the words looked up. Tap a word to see its definition again.
 
-| Vocabulary | Looked up again |
+| Vocabulary | Filter |
 |:---:|:---:|
-| ![dictionaries screen](./assets/dictionaries-screen.png) | ![lookup](./assets/dictionaries-lookup.png) |
+| ![dictionaries screen](./assets/dictionaries-screen.png) | ![filter](./assets/dictionaries-lookup.png) |
 
 ---
 
