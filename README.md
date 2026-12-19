@@ -72,9 +72,6 @@ Swipe to the second page for a **cover flow** of your books, each with its sessi
 |:---:|:---:|
 | ![stats](./assets/stats.png) | ![stats book](./assets/stats-book.png) |
 
-| <img src="./assets/stats-coverflow.png" width="400"> |
-|:--:|
-
 ---
 
 ### Quotes
