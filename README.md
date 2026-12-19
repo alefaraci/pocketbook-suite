@@ -12,7 +12,8 @@ At its core:
 
 Every part has its own switch in [`pockobook.koplugin/pockobook/features.lua`](pockobook.koplugin/pockobook/features.lua): `true` turns it on, `false` leaves KOReader's own in its place.
 
-Tested only on a **PocketBook Era Lite (PB710)**, firmware 6.11, with **KOReader v2026.07.1**. Other PocketBook models may work. That hasn't been tried.
+>[!Important]
+> **PocketBook only.** It works with the PocketBook's own firmware (its home screen, library, dark mode, panel, keyboard), so it does nothing useful on Kindle, Kobo or Android. Tested only on a **PocketBook Era Lite (PB710)**, firmware 6.11, with **KOReader v2026.07.1**. Other PocketBook models may work. That hasn't been tried.
 
 >[!Warning]
 > The plugin works best with its **[KOReader patches](https://github.com/alefaraci/PocketBook.KOReader.patches)**, a separate repository. Without them a book opens behind KOReader's *Opening file…* message and a flash of the screen, the old book shows for a moment when another is opened from the home screen, KOReader can start in the wrong dark mode, and KOReader's own menus are bigger than the plugin's screens. Install them along with the plugin.
