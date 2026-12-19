@@ -1,6 +1,6 @@
 """PocKoBook News: the end-to-end test from the Mac, through Caddy, against the real server.
 
-    NEWS_TOKEN=... python3 server/deploy/prova-news-dal-mac.py [--url URL] [--out FOLDER]
+    NEWS_TOKEN=... python3 server/deploy/smoke-test-news.py [--url URL] [--out FOLDER]
                                                                [--latest]
 
 Asks the server for an edition now (POST /v1/refresh), follows the job printing each phase

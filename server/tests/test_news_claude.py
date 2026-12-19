@@ -1,4 +1,4 @@
-"""Claude Code is never started here and nothing touches the network: `finto-claude-news.py`
+"""Claude Code is never started here and nothing touches the network: `fake-claude-news.py`
 stands in for the command, takes its mode from $HOME/mode and leaves in $HOME/trace.json what
 it was started with. The token is a made-up string."""
 import json
@@ -14,7 +14,7 @@ from unittest import mock
 from news import claude
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAKE = os.path.join(HERE, "finto-claude-news.py")
+FAKE = os.path.join(HERE, "fake-claude-news.py")
 TOKEN = "made-up-token-0123456789"
 SERVICE = "made-up-service-token-0123456789abcdef"  # the reader's token, from the settings
 ADD = "made-up-add-token-0123456789abcdefghij"  # and the Shortcut's

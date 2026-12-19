@@ -1,6 +1,6 @@
 """PocKoBook Magic Lens: the end-to-end test from the Mac, through Caddy, against the real server.
 
-    MAGIC_LENS_TOKEN=... python3 server/deploy/prova-dal-mac.py TEXT_FILE [--url URL]
+    MAGIC_LENS_TOKEN=... python3 server/deploy/smoke-test-magic-lens.py TEXT_FILE [--url URL]
 
 TEXT_FILE is an Italian public-domain text of some thousands of characters. Three requests:
 1. the first part of the text, as a first replay;
@@ -122,7 +122,7 @@ def main():
     print("salute: %s %s" % (code, health))
     ok = ok and code == 200
 
-    book_id = hashlib.md5(b"pockobook-replay-prova-dal-mac").hexdigest()
+    book_id = hashlib.md5(b"pockobook-replay-smoke-test").hexdigest()
     first = cut(text, 0, FIRST_CHARS)
     second = cut(text, len(first), SECOND_CHARS)
     one = replay(base, token, book_id, first, None, "prima")
@@ -135,7 +135,7 @@ def main():
     print("ultimo salvato per il libro: %s" % code)
     ok = ok and code == 200
 
-    hostile_id = hashlib.md5(b"pockobook-replay-prova-ostile").hexdigest()
+    hostile_id = hashlib.md5(b"pockobook-replay-hostile").hexdigest()
     three = replay(base, token, hostile_id, HOSTILE, None, "ostile")
     if three:
         dump = json.dumps(three, ensure_ascii=False)

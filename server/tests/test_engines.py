@@ -12,7 +12,7 @@ from magic_lens.books import Books
 from magic_lens.jobs import Jobs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-FAKE = os.path.join(HERE, "finto-claude.py")
+FAKE = os.path.join(HERE, "fake-claude.py")
 TOKEN = "tok-SECRET-123"
 GOOD = {"recap": {"so_far": "a", "where_you_left_off": "b"},
         "xray": {"characters": [], "places": [], "themes": [], "timeline": []}}
